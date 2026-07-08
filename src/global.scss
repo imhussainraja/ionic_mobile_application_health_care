@@ -1,0 +1,132 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+@import "@ionic/angular/css/palettes/dark.system.css";
+
+.todo-page {
+  --background: #2b2c2e;
+}
+
+.todo-shell {
+  width: min(100%, 720px);
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.todo-composer {
+  --background: #ffffff;
+  --border-radius: 8px;
+  --inner-padding-end: 8px;
+  border: 1px solid rgba(22, 30, 46, 0.08);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(22, 30, 46, 0.08);
+  margin-bottom: 16px;
+}
+
+.todo-composer ion-button {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.todo-composer ion-input {
+  --color: #000000;
+}
+
+.todo-summary {
+  display: flex;
+  gap: 10px;
+  margin: 4px 2px 12px;
+  color: var(--ion-color-medium);
+  font-size: 0.9rem;
+}
+
+.todo-list {
+  background: transparent;
+}
+
+.todo-list ion-item {
+  --background: #ffffff;
+  --border-radius: 8px;
+  --inner-padding-end: 8px;
+  --padding-start: 12px;
+  border: 1px solid rgba(22, 30, 46, 0.08);
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.todo-list ion-label h2 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: normal;
+}
+
+.todo-list ion-label p {
+  margin: 0;
+}
+
+.todo-list ion-label.completed h2 {
+  color: var(--ion-color-medium);
+  text-decoration: line-through;
+}
+
+.empty-state {
+  min-height: 42vh;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 8px;
+  padding: 28px 18px;
+  color: var(--ion-color-medium);
+  text-align: center;
+}
+
+.empty-state ion-icon {
+  font-size: 44px;
+  color: var(--ion-color-primary);
+}
+
+.empty-state h2 {
+  margin: 0;
+  color: var(--ion-text-color);
+  font-size: 1.1rem;
+}
+
+.empty-state p {
+  max-width: 280px;
+  margin: 0;
+  line-height: 1.4;
+}

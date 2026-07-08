@@ -1,0 +1,82 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>All Todos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="todo-page">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">All Todos</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="todo-shell">
+    <ion-item lines="none" class="todo-composer">
+      <ion-input
+        label="New todo"
+        labelPlacement="stacked"
+        placeholder="Add a task"
+        [(ngModel)]="newTodoTitle"
+        (keyup.enter)="addTodo()"
+      ></ion-input>
+      <ion-button slot="end" aria-label="Add todo" (click)="addTodo()">
+        <ion-icon slot="icon-only" name="add-outline"></ion-icon>
+      </ion-button>
+    </ion-item>
+
+    <div class="todo-summary" *ngIf="todos.length">
+      <span>{{ todos.length }} total</span>
+      <span>{{ completedCount }} done</span>
+    </div>
+
+    <ion-list class="todo-list" *ngIf="todos.length; else emptyTodos">
+      <ion-item lines="none" *ngFor="let todo of todos">
+        <ion-checkbox
+          slot="start"
+          [checked]="todo.completed"
+          (ionChange)="toggleTodo(todo)"
+          [attr.aria-label]="'Toggle ' + todo.title"
+        ></ion-checkbox>
+        <ion-label [class.completed]="todo.completed">
+          <h2>{{ todo.title }}</h2>
+          <p>{{ todo.createdAt | date: 'mediumDate' }}</p>
+        </ion-label>
+        <ion-button
+          fill="clear"
+          color="medium"
+          slot="end"
+          [attr.aria-label]="'Delete ' + todo.title"
+          (click)="deleteTodo(todo)"
+        >
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-button>
+      </ion-item>
+    </ion-list>
+
+    <ion-button
+      expand="block"
+      fill="clear"
+      color="medium"
+      *ngIf="completedCount"
+      (click)="clearCompleted()"
+    >
+      Clear completed
+    </ion-button>
+  </div>
+
+  <ng-template #emptyTodos>
+    <div class="empty-state text-color-primary" >
+      <ion-icon name="clipboard-outline" aria-hidden="true"></ion-icon>
+      <h2 class="text-color-primary">No todos yet</h2>
+      <p>Add your first task to begin.</p>
+    </div>
+  </ng-template>
+
+  <ion-toast
+    [isOpen]="toastOpen"
+    [message]="toastMessage"
+    [duration]="1600"
+    (didDismiss)="dismissToast()"
+  ></ion-toast>
+</ion-content>

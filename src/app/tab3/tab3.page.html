@@ -1,0 +1,68 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Done</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="todo-page">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Done</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="todo-shell">
+    <div class="todo-summary" *ngIf="completedTodos.length">
+      <span>{{ completedTodos.length }} done</span>
+    </div>
+
+    <ion-list class="todo-list" *ngIf="completedTodos.length; else emptyDone">
+      <ion-item lines="none" *ngFor="let todo of completedTodos">
+        <ion-checkbox
+          slot="start"
+          [checked]="todo.completed"
+          (ionChange)="toggleTodo(todo)"
+          [attr.aria-label]="'Move ' + todo.title + ' to active'"
+        ></ion-checkbox>
+        <ion-label class="completed">
+          <h2>{{ todo.title }}</h2>
+          <p>{{ todo.createdAt | date: 'mediumDate' }}</p>
+        </ion-label>
+        <ion-button
+          fill="clear"
+          color="medium"
+          slot="end"
+          [attr.aria-label]="'Delete ' + todo.title"
+          (click)="deleteTodo(todo)"
+        >
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-button>
+      </ion-item>
+    </ion-list>
+
+    <ion-button
+      expand="block"
+      fill="clear"
+      color="medium"
+      *ngIf="completedTodos.length"
+      (click)="clearCompleted()"
+    >
+      Clear completed
+    </ion-button>
+  </div>
+
+  <ng-template #emptyDone>
+    <div class="empty-state">
+      <ion-icon name="ribbon-outline" aria-hidden="true"></ion-icon>
+      <h2>No completed todos</h2>
+      <p>Completed tasks will collect here.</p>
+    </div>
+  </ng-template>
+
+  <ion-toast
+    [isOpen]="toastOpen"
+    [message]="toastMessage"
+    [duration]="1600"
+    (didDismiss)="dismissToast()"
+  ></ion-toast>
+</ion-content>
