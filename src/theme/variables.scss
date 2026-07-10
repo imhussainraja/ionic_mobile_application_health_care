@@ -2,8 +2,21 @@
 // https://ionicframework.com/docs/theming/
 
 :root {
-    --ion-font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --app-heading-font-weight: 300;
+    --ion-font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-family-base: var(--ion-font-family);
+
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    --font-size-xs: 0.75rem; // 12px
+    --font-size-sm: 0.8125rem; // 13px
+    --font-size-md: 1rem; // 16px
+    --font-size-lg: 1.25rem; // 20px
+    --font-size-xl: 1.375rem; // 22px
+
+    --app-heading-font-weight: var(--font-weight-bold);
 
     --ion-color-primary: #3880ff;
     --ion-color-primary-rgb: 56, 128, 255;

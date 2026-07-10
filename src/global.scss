@@ -55,3 +55,53 @@ h6 {
   font-weight: var(--app-heading-font-weight);
   letter-spacing: 0;
 }
+
+.text-base,
+.text-xs,
+.text-sm,
+.text-md,
+.text-lg,
+.text-xl,
+.font-regular,
+.font-medium,
+.font-semibold,
+.font-bold {
+  font-family: var(--font-family-base);
+  letter-spacing: 0;
+}
+
+.text-xs {
+  font-size: var(--font-size-xs);
+}
+
+.text-sm {
+  font-size: var(--font-size-sm);
+}
+
+.text-md {
+  font-size: var(--font-size-md);
+}
+
+.text-lg {
+  font-size: var(--font-size-lg);
+}
+
+.text-xl {
+  font-size: var(--font-size-xl);
+}
+
+.font-regular {
+  font-weight: var(--font-weight-regular);
+}
+
+.font-medium {
+  font-weight: var(--font-weight-medium);
+}
+
+.font-semibold {
+  font-weight: var(--font-weight-semibold);
+}
+
+.font-bold {
+  font-weight: var(--font-weight-bold);
+}
