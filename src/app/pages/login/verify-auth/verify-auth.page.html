@@ -16,20 +16,30 @@
       </p>
 
       <div class="otp-grid" aria-label="Verification code">
-        <ion-input
-          *ngFor="let digit of code; let index = index; trackBy: trackByIndex"
-          class="otp-input"
-          type="tel"
-          inputmode="numeric"
-          maxlength="1"
-          [ngModel]="digit"
-          (ngModelChange)="updateDigit(index, $event)"
-          [attr.aria-label]="'Digit ' + (index + 1)"
-        ></ion-input>
+        @for (digit of code; track $index) {
+          <ion-input
+            class="otp-input"
+            type="tel"
+            inputmode="numeric"
+            maxlength="1"
+            [ngModel]="digit"
+            (ngModelChange)="updateDigit($index, $event)"
+            [attr.aria-label]="'Digit ' + ($index + 1)"
+          ></ion-input>
+        }
       </div>
 
-      <ion-button type="button" expand="block" class="continue-button" [disabled]="!isCodeComplete" (click)="continueLogin()">
-        Continue Login
+      @if (errorMessage) {
+        <ion-text color="danger">
+          <p class="form-message">{{ errorMessage }}</p>
+        </ion-text>
+      }
+
+      <ion-button type="button" expand="block" class="continue-button" [disabled]="!isCodeComplete || isSubmitting" (click)="continueLogin()">
+        @if (isSubmitting) {
+          <ion-spinner name="crescent"></ion-spinner>
+        }
+        {{ isSubmitting ? 'Verifying' : 'Continue Login' }}
       </ion-button>
     </section>
   </main>

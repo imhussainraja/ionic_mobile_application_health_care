@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -27,7 +26,6 @@ import { LoginCredentials, PatientLoginResponse } from '../models/login-credenti
   styleUrls: ['./signin.page.scss'],
   standalone: true,
   imports: [
-    CommonModule,
     FormsModule,
     IonButton,
     IonContent,

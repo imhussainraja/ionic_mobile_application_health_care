@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -7,6 +6,7 @@ import {
   IonContent,
   IonIcon,
   IonInput,
+  IonSpinner,
   IonText,
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
@@ -20,17 +20,19 @@ import { LoginService } from '../login.service';
   styleUrls: ['./verify-auth.page.scss'],
   standalone: true,
   imports: [
-    CommonModule,
     FormsModule,
     IonButton,
     IonContent,
     IonIcon,
     IonInput,
+    IonSpinner,
     IonText,
   ],
 })
 export class VerifyAuthPage {
   readonly code = ['', '', '', '', '', ''];
+  errorMessage = '';
+  isSubmitting = false;
 
   constructor(
     private readonly loginService: LoginService,
@@ -51,10 +53,6 @@ export class VerifyAuthPage {
     return this.mobileNumber || 'your mobile number';
   }
 
-  trackByIndex(index: number): number {
-    return index;
-  }
-
   updateDigit(index: number, value: string | number | null | undefined): void {
     this.code[index] = String(value ?? '').replace(/\D/g, '').slice(0, 1);
   }
@@ -63,11 +61,22 @@ export class VerifyAuthPage {
     await this.router.navigateByUrl('/login');
   }
 
-  continueLogin(): void {
+  async continueLogin(): Promise<void> {
+    this.errorMessage = '';
+
     if (!this.isCodeComplete) {
+      this.errorMessage = 'Enter the 6-digit verification code.';
       return;
     }
 
-    // OTP verification endpoint will be connected here when available.
+    this.isSubmitting = true;
+
+    try {
+      await this.loginService.verifyAuthCode(this.code.join(''));
+    } catch {
+      this.errorMessage = 'Unable to verify code. Please try again.';
+    } finally {
+      this.isSubmitting = false;
+    }
   }
 }

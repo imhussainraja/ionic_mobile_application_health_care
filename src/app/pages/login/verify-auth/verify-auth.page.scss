@@ -114,3 +114,14 @@
   text-transform: uppercase;
   box-shadow: 0 8px 12px rgba(0, 0, 0, 0.18);
 }
+
+.continue-button ion-spinner {
+  width: 18px;
+  height: 18px;
+  margin-right: 8px;
+}
+
+.form-message {
+  margin: -12px 0 14px;
+  font-size: var(--font-size-sm);
+}
