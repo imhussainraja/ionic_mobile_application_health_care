@@ -1,0 +1,50 @@
+<ion-content [fullscreen]="true" class="login-page">
+  <main class="login-shell">
+    <section class="login-card" aria-label="NEXUSPRO sign in">
+      <div class="login-content">
+        <div class="logo-text" aria-label="NEXUSPRO">
+          <span>NEXUS</span>
+          <small>PRO</small>
+        </div>
+
+        <div class="welcome-copy">
+          <h1>Welcome back to<br />NEXUSPRO</h1>
+          <p>Enter your credentials to access your health records and appointments.</p>
+        </div>
+
+        <form (ngSubmit)="login()" novalidate>
+          <ion-item lines="none" class="form-field">
+            <ion-icon slot="start" name="mail-outline" aria-hidden="true"></ion-icon>
+            <ion-input
+              label=""
+              labelPlacement="stacked"
+              type="email"
+              autocomplete="email"
+              inputmode="email"
+              placeholder="Email or Phone Number"
+              [(ngModel)]="credentials.email"
+              name="email"
+              required
+            ></ion-input>
+          </ion-item>
+
+          <ion-text color="danger" *ngIf="errorMessage">
+            <p class="form-message">{{ errorMessage }}</p>
+          </ion-text>
+
+          <ion-note color="success" *ngIf="session">
+            Signed in as {{ session.displayName }}.
+          </ion-note>
+
+          <ion-button type="submit" expand="block" class="submit-button" [disabled]="isSubmitting">
+            <ion-spinner name="crescent" *ngIf="isSubmitting"></ion-spinner>
+            <ion-icon slot="start" name="log-in-outline" *ngIf="!isSubmitting"></ion-icon>
+            {{ isSubmitting ? 'Signing in' : 'Sign in' }}
+          </ion-button>
+        </form>
+      </div>
+
+      <p class="signup-copy">Not Registered yet? <button type="button">Signup</button></p>
+    </section>
+  </main>
+</ion-content>

@@ -1,8 +1,9 @@
 export class LoginCredentials {
-  constructor(public emailOrPhone = '') {}
+  constructor(public email = '') {}
 }
 
 export interface LoginSession {
   accessToken: string;
-  identifier: string;
+  displayName: string;
+  role: string;
 }

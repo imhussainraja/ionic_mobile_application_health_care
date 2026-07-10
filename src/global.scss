@@ -35,3 +35,23 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import "@ionic/angular/css/palettes/dark.system.css";
+
+html,
+body,
+ion-app,
+ion-content,
+ion-input,
+ion-button {
+  font-family: var(--ion-font-family);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--ion-font-family);
+  font-weight: var(--app-heading-font-weight);
+  letter-spacing: 0;
+}
