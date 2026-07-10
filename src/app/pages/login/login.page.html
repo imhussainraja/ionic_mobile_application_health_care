@@ -18,12 +18,12 @@
             <ion-input
               label=""
               labelPlacement="stacked"
-              type="email"
-              autocomplete="email"
-              inputmode="email"
-              placeholder="Email or Phone Number"
-              [(ngModel)]="credentials.email"
-              name="email"
+              type="tel"
+              autocomplete="tel"
+              inputmode="tel"
+              placeholder="Mobile Number"
+              [(ngModel)]="credentials.mobileNumber"
+              name="mobileNumber"
               required
             ></ion-input>
           </ion-item>
@@ -32,8 +32,8 @@
             <p class="form-message">{{ errorMessage }}</p>
           </ion-text>
 
-          <ion-note color="success" *ngIf="session">
-            Signed in as {{ session.displayName }}.
+          <ion-note color="success" *ngIf="loginResponse">
+            {{ loginResponse.data.message }}
           </ion-note>
 
           <ion-button type="submit" expand="block" class="submit-button" [disabled]="isSubmitting">

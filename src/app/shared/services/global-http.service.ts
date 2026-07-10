@@ -109,6 +109,10 @@ export class GlobalHttpService {
   }
 
   private resolveErrorMessage(error: HttpErrorResponse): string {
+    if (error.status === 0) {
+      return 'Unable to reach the server. Please check network access or CORS settings.';
+    }
+
     if (error.status === 401) {
       return 'Your session is not authorized. Please sign in again.';
     }

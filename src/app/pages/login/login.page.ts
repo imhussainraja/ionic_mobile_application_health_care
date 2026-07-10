@@ -18,7 +18,7 @@ import {
 } from 'ionicons/icons';
 
 import { LoginService } from './login.service';
-import { LoginCredentials, LoginSession } from './models/login-credentials.model';
+import { LoginCredentials, PatientLoginResponse } from './models/login-credentials.model';
 
 @Component({
   selector: 'app-login',
@@ -43,7 +43,7 @@ export class LoginPage {
 
   errorMessage = '';
   isSubmitting = false;
-  session?: LoginSession;
+  loginResponse?: PatientLoginResponse;
 
   constructor(private readonly loginService: LoginService) {
     addIcons({
@@ -54,17 +54,17 @@ export class LoginPage {
 
   async login(): Promise<void> {
     this.errorMessage = '';
-    this.session = undefined;
+    this.loginResponse = undefined;
 
     if (!this.isFormValid()) {
-      this.errorMessage = 'Enter a valid email address.';
+      this.errorMessage = 'Enter a valid mobile number.';
       return;
     }
 
     this.isSubmitting = true;
 
     try {
-      this.session = await this.loginService.login(this.credentials);
+      this.loginResponse = await this.loginService.login(this.credentials);
     } catch {
       this.errorMessage = 'Unable to sign in. Please try again.';
     } finally {
@@ -73,10 +73,6 @@ export class LoginPage {
   }
 
   private isFormValid(): boolean {
-    return this.isEmailValid(this.credentials.email);
-  }
-
-  private isEmailValid(email: string): boolean {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+    return /^\d{7,15}$/.test(this.credentials.mobileNumber.trim());
   }
 }

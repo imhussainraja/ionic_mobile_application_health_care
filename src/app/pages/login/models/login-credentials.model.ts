@@ -1,9 +1,20 @@
 export class LoginCredentials {
-  constructor(public email = '') {}
+  constructor(public mobileNumber = '') {}
 }
 
-export interface LoginSession {
-  accessToken: string;
-  displayName: string;
-  role: string;
+export interface PatientLoginRequest {
+  ApplicationID: 4;
+  MobileNumber: number;
+}
+
+export interface PatientLoginData {
+  sessionID: number;
+  mobileNumber: string;
+  message: string;
+}
+
+export interface PatientLoginResponse {
+  status: number;
+  message: string;
+  data: PatientLoginData;
 }

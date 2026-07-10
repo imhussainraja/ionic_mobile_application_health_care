@@ -1,38 +1,37 @@
 import { Injectable } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
 
-import { LoginCredentials, LoginSession } from './models/login-credentials.model';
+import { GlobalHttpService } from '../../shared/services/global-http.service';
+import { LoginCredentials, PatientLoginRequest, PatientLoginResponse } from './models/login-credentials.model';
 
 @Injectable({
   providedIn: 'root',
 })
 export class LoginService {
-  async login(credentials: LoginCredentials): Promise<LoginSession> {
-    await this.simulateNetworkDelay();
+  private readonly applicationId = 4;
+  private readonly patientLoginEndpoint = '/auth/patientlogin';
+  private patientLoginResponse?: PatientLoginResponse;
 
+  constructor(private readonly httpService: GlobalHttpService) {}
+
+  get savedPatientLoginResponse(): PatientLoginResponse | undefined {
+    return this.patientLoginResponse;
+  }
+
+  async login(credentials: LoginCredentials): Promise<PatientLoginResponse> {
+    const response = await firstValueFrom(
+      this.httpService.post<PatientLoginResponse>(this.patientLoginEndpoint, this.createLoginRequest(credentials))
+    );
+
+    this.patientLoginResponse = response;
+
+    return response;
+  }
+
+  private createLoginRequest(credentials: LoginCredentials): PatientLoginRequest {
     return {
-      accessToken: this.createSessionToken(credentials.email),
-      displayName: this.getDisplayName(credentials.email),
-      role: 'Care Team',
+      ApplicationID: this.applicationId,
+      MobileNumber: Number(credentials.mobileNumber.trim()),
     };
-  }
-
-  private simulateNetworkDelay(): Promise<void> {
-    return new Promise((resolve) => {
-      setTimeout(resolve, 500);
-    });
-  }
-
-  private createSessionToken(email: string): string {
-    return btoa(`${email}:${Date.now()}`);
-  }
-
-  private getDisplayName(email: string): string {
-    const [name] = email.split('@');
-
-    return name
-      .split(/[._-]/)
-      .filter(Boolean)
-      .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-      .join(' ') || 'Clinical User';
   }
 }
