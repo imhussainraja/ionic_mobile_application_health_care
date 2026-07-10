@@ -1,0 +1,35 @@
+<ion-content [fullscreen]="true" class="login-page">
+  <main class="login-screen">
+    <section class="login-card" aria-label="NEXUSPRO login">
+      <div class="logo-placeholder">Logo will place here</div>
+
+      <h1>Welcome back to<br />NEXUSPRO</h1>
+      <p class="intro">Enter your credentials to access your health records and appointments.</p>
+
+      <form class="login-form" (ngSubmit)="login()" novalidate>
+        <ion-item lines="none" class="input-field">
+          <ion-input
+            type="text"
+            autocomplete="username"
+            inputmode="email"
+            placeholder="Email or Phone Number"
+            [(ngModel)]="credentials.emailOrPhone"
+            name="emailOrPhone"
+            required
+          ></ion-input>
+        </ion-item>
+
+        <ion-text color="danger" *ngIf="errorMessage">
+          <p class="form-message">{{ errorMessage }}</p>
+        </ion-text>
+
+        <ion-button type="submit" expand="block" class="login-button" [disabled]="isSubmitting">
+          <ion-spinner name="crescent" *ngIf="isSubmitting"></ion-spinner>
+          <span *ngIf="!isSubmitting">Login</span>
+        </ion-button>
+      </form>
+
+      <p class="signup-copy">Not Registered yet? <button type="button">Signup</button></p>
+    </section>
+  </main>
+</ion-content>
