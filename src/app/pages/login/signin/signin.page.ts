@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import {
   IonButton,
   IonContent,
@@ -17,13 +18,13 @@ import {
   mailOutline,
 } from 'ionicons/icons';
 
-import { LoginService } from './login.service';
-import { LoginCredentials, PatientLoginResponse } from './models/login-credentials.model';
+import { LoginService } from '../login.service';
+import { LoginCredentials, PatientLoginResponse } from '../models/login-credentials.model';
 
 @Component({
-  selector: 'app-login',
-  templateUrl: './login.page.html',
-  styleUrls: ['./login.page.scss'],
+  selector: 'app-signin',
+  templateUrl: './signin.page.html',
+  styleUrls: ['./signin.page.scss'],
   standalone: true,
   imports: [
     CommonModule,
@@ -38,14 +39,17 @@ import { LoginCredentials, PatientLoginResponse } from './models/login-credentia
     IonText,
   ],
 })
-export class LoginPage {
+export class SigninPage {
   readonly credentials = new LoginCredentials();
 
   errorMessage = '';
   isSubmitting = false;
   loginResponse?: PatientLoginResponse;
 
-  constructor(private readonly loginService: LoginService) {
+  constructor(
+    private readonly loginService: LoginService,
+    private readonly router: Router
+  ) {
     addIcons({
       logInOutline,
       mailOutline,
@@ -65,6 +69,7 @@ export class LoginPage {
 
     try {
       this.loginResponse = await this.loginService.login(this.credentials);
+      await this.router.navigateByUrl('/login/verify-auth');
     } catch {
       this.errorMessage = 'Unable to sign in. Please try again.';
     } finally {

@@ -1,0 +1,116 @@
+.verify-page {
+  --background: #fffdfa;
+}
+
+.verify-shell {
+  min-height: 100dvh;
+  padding: calc(env(safe-area-inset-top) + 10px) 12px calc(env(safe-area-inset-bottom) + 24px);
+  background: #fffdfa;
+}
+
+.verify-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+}
+
+.back-button {
+  --color: #172a33;
+  --padding-start: 0;
+  --padding-end: 0;
+  width: 40px;
+  height: 40px;
+}
+
+.verify-header h1 {
+  margin: 0;
+  color: #172a33;
+  font-size: 1.1rem;
+  font-weight: var(--font-weight-medium);
+}
+
+.verify-content {
+  padding-top: 34px;
+  text-align: center;
+}
+
+.verify-content h2 {
+  margin: 0 0 12px;
+  color: #172a33;
+  font-size: 1.35rem;
+  font-weight: var(--font-weight-bold);
+}
+
+.helper-text,
+.mobile-row,
+.resend-copy p {
+  margin: 0;
+  color: rgba(23, 42, 51, 0.52);
+  font-size: var(--font-size-sm);
+}
+
+.mobile-row {
+  margin-top: 10px;
+  color: #008c83;
+  font-weight: var(--font-weight-medium);
+}
+
+.mobile-row button {
+  padding: 0;
+  border: 0;
+  margin-left: 8px;
+  color: #008c83;
+  background: transparent;
+  font: inherit;
+  font-weight: var(--font-weight-bold);
+}
+
+.otp-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin: 34px 0 28px;
+}
+
+.otp-input {
+  --background: #f7fbfa;
+  --border-radius: 8px;
+  --color: #172a33;
+  min-height: 60px;
+  border: 1px solid #d5e4e1;
+  border-radius: 8px;
+  font-size: 1.25rem;
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+}
+
+.otp-input:focus-within {
+  border-color: #008c83;
+  box-shadow: 0 0 0 3px rgba(0, 140, 131, 0.14);
+}
+
+.resend-copy {
+  margin-bottom: 30px;
+}
+
+.resend-copy ion-text {
+  color: rgba(23, 42, 51, 0.62);
+  font-size: var(--font-size-sm);
+}
+
+.resend-copy p {
+  margin-top: 12px;
+  color: rgba(23, 42, 51, 0.38);
+}
+
+.continue-button {
+  --background: #188c82;
+  --border-radius: 8px;
+  min-height: 50px;
+  margin: 0;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.18);
+}
