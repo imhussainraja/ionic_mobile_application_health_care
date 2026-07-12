@@ -1,0 +1,41 @@
+<app-header title="NEXUSPRO"></app-header>
+
+<ion-content [fullscreen]="true" class="home-page">
+  <main class="home-shell">
+    <section class="carousel" aria-label="Dashboard highlights">
+      @for (slide of slides; track slide.title; let index = $index) {
+        <article class="slide" [class.active]="index === activeSlideIndex">
+          <p class="slide-eyebrow text-xs font-bold">{{ slide.eyebrow }}</p>
+          <h1>{{ slide.title }}</h1>
+          <p>{{ slide.description }}</p>
+        </article>
+      }
+
+      <div class="slide-dots" aria-hidden="true">
+        @for (slide of slides; track slide.title; let index = $index) {
+          <span [class.active]="index === activeSlideIndex"></span>
+        }
+      </div>
+    </section>
+
+    <section class="features" aria-label="Explore features">
+      <h2 class="text-md font-bold">Explore</h2>
+
+      <div class="feature-grid">
+        @for (feature of features; track feature.route) {
+          <a class="feature-card ion-activatable" [routerLink]="feature.route">
+            <span class="feature-icon">
+              <ion-icon [name]="feature.icon" aria-hidden="true"></ion-icon>
+            </span>
+            <span class="feature-copy">
+              <strong class="text-sm font-bold">{{ feature.title }}</strong>
+              <span class="text-xs font-regular">{{ feature.description }}</span>
+            </span>
+            <span class="feature-arrow" aria-hidden="true">›</span>
+            <ion-ripple-effect></ion-ripple-effect>
+          </a>
+        }
+      </div>
+    </section>
+  </main>
+</ion-content>

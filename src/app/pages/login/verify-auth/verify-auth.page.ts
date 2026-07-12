@@ -73,6 +73,7 @@ export class VerifyAuthPage {
 
     try {
       await this.loginService.verifyAuthCode(this.code.join(''));
+      await this.router.navigateByUrl('/home');
     } catch {
       this.errorMessage = 'Unable to verify code. Please try again.';
     } finally {

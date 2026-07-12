@@ -10,6 +10,42 @@ export const appRoutes: Routes = [
     loadComponent: () => import('./pages/login/verify-auth/verify-auth.page').then((m) => m.VerifyAuthPage),
   },
   {
+    path: 'home',
+    loadComponent: () => import('./pages/home/home.page').then((m) => m.HomePage),
+  },
+  {
+    path: 'test-rate-calculator',
+    loadComponent: () => import('./pages/placeholder/placeholder.page').then((m) => m.PlaceholderPage),
+    data: {
+      title: 'Test Rate Calculator',
+      description: 'Estimate costs and fees.',
+    },
+  },
+  {
+    path: 'test-menu',
+    loadComponent: () => import('./pages/placeholder/placeholder.page').then((m) => m.PlaceholderPage),
+    data: {
+      title: 'Test Menu',
+      description: 'Browse available health tests.',
+    },
+  },
+  {
+    path: 'my-reports',
+    loadComponent: () => import('./pages/placeholder/placeholder.page').then((m) => m.PlaceholderPage),
+    data: {
+      title: 'My Reports',
+      description: 'Access your test results.',
+    },
+  },
+  {
+    path: 'patient-profiles',
+    loadComponent: () => import('./pages/placeholder/placeholder.page').then((m) => m.PlaceholderPage),
+    data: {
+      title: 'Patient Profiles',
+      description: 'Manage patient account details.',
+    },
+  },
+  {
     path: '',
     redirectTo: '/login',
     pathMatch: 'full',

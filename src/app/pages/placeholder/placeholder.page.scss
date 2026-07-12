@@ -1,0 +1,18 @@
+.placeholder-page {
+  --background: #f7fbfa;
+}
+
+.placeholder-shell {
+  min-height: 100%;
+  display: grid;
+  place-content: center;
+  gap: 10px;
+  padding: 24px;
+  color: #102a4d;
+  text-align: center;
+}
+
+.placeholder-shell h1,
+.placeholder-shell p {
+  margin: 0;
+}
