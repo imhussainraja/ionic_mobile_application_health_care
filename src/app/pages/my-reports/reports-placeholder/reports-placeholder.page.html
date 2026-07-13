@@ -1,8 +1,140 @@
-<section class="reports-placeholder-page">
-  <main class="reports-placeholder-shell">
-    <h1 class="text-lg font-bold">Reports</h1>
-    <p class="text-sm font-regular">
-      Reports for {{ selectedProfileName }} will be displayed here.
-    </p>
+<section class="reports-page">
+  <main class="reports-shell">
+    <section class="reports-filters" aria-label="Report filters">
+      <label class="filter-field">
+        <ion-icon name="search-outline" aria-hidden="true"></ion-icon>
+        <input
+          type="search"
+          inputmode="search"
+          placeholder="Search by case number or test name"
+          [(ngModel)]="searchQuery"
+        />
+      </label>
+
+      <div class="date-filter-grid">
+        <button
+          class="filter-field date-trigger"
+          type="button"
+          [class.active]="activeDatePicker === 'start'"
+          (click)="toggleDatePicker('start')"
+        >
+          <ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>
+          <span>Start: {{ formatDisplayDate(dateRange.fromDate) }}</span>
+        </button>
+
+        <button
+          class="filter-field date-trigger"
+          type="button"
+          [class.active]="activeDatePicker === 'end'"
+          (click)="toggleDatePicker('end')"
+        >
+          <ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>
+          <span>End: {{ formatDisplayDate(dateRange.toDate) }}</span>
+        </button>
+      </div>
+
+      @if (activeDatePicker === 'start') {
+        <section class="date-picker-panel" aria-label="Start date picker">
+          <ion-datetime
+            presentation="date"
+            [value]="dateRange.fromDate"
+            [max]="dateRange.toDate"
+            (ionChange)="updateStartDate($event.detail.value)"
+          ></ion-datetime>
+        </section>
+      }
+
+      @if (activeDatePicker === 'end') {
+        <section class="date-picker-panel" aria-label="End date picker">
+          <ion-datetime
+            presentation="date"
+            [value]="dateRange.toDate"
+            [min]="dateRange.fromDate"
+            (ionChange)="updateEndDate($event.detail.value)"
+          ></ion-datetime>
+        </section>
+      }
+
+      <div class="filter-summary">
+        <strong class="text-sm font-bold">Total Cases: {{ totalCases }}</strong>
+        <button class="clear-filter-button text-xs font-medium" type="button" (click)="clearFilters()">
+          Clear Filters
+        </button>
+      </div>
+    </section>
+
+    @if (errorMessage) {
+      <p class="reports-error text-sm font-medium">{{ errorMessage }}</p>
+    }
+
+    @if (!isLoading && filteredCases.length > 0) {
+      <section class="reports-list" aria-label="Patient reports">
+        @for (reportCase of filteredCases; track reportCase.case.id) {
+          <article class="report-card" [class.expanded]="isCaseExpanded(reportCase.case.id)">
+            <button class="report-card-header" type="button" (click)="toggleCase(reportCase.case.id)">
+              <span class="report-main">
+                <strong class="patient-name text-md font-bold">{{ reportCase.patientName }}</strong>
+                <span class="case-number text-xs font-medium">Case Number: {{ reportCase.case.caseNumber }}</span>
+                <span class="case-amount text-md font-bold">PKR {{ formatCurrency(reportCase.case.netAmount) }}</span>
+                <span class="report-date text-xs font-medium">
+                  <ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>
+                  {{ formatDisplayDate(reportCase.case.reportingDate) }}
+                </span>
+              </span>
+
+              <ion-icon class="chevron-icon" name="chevron-down-outline" aria-hidden="true"></ion-icon>
+            </button>
+
+            <div class="case-details-panel">
+              <div class="case-details-content">
+                <h2 class="text-sm font-bold ion-no-margin">Test Name</h2>
+                <ul>
+                  @for (detail of reportCase.case.caseDetails; track detail.id) {
+                    <li class="text-sm font-regular">
+                      <ion-icon name="document-outline" aria-hidden="true"></ion-icon>
+                      <span>{{ detail.testName }}</span>
+                    </li>
+                  }
+                </ul>
+              </div>
+            </div>
+
+            <div class="report-actions">
+              <button
+                class="report-action-button secondary ion-activatable"
+                type="button"
+                [disabled]="!getReportUrl(reportCase.case)"
+                (click)="viewReport(reportCase.case)"
+              >
+                <ion-icon name="eye-outline" aria-hidden="true"></ion-icon>
+                <span class="text-xs font-bold">View Report</span>
+                <ion-ripple-effect></ion-ripple-effect>
+              </button>
+
+              <button
+                class="report-action-button primary ion-activatable"
+                type="button"
+                [disabled]="!getReportUrl(reportCase.case)"
+                (click)="downloadReport(reportCase.case)"
+              >
+                <ion-icon name="download-outline" aria-hidden="true"></ion-icon>
+                <span class="text-xs font-bold">Download Report</span>
+                <ion-ripple-effect></ion-ripple-effect>
+              </button>
+            </div>
+          </article>
+        }
+      </section>
+    }
+
+    @if (!isLoading && filteredCases.length === 0) {
+      <section class="reports-empty" aria-live="polite">
+        <span class="empty-icon" aria-hidden="true">
+          <ion-icon name="document-text-outline"></ion-icon>
+        </span>
+        <h1 class="text-lg font-bold ion-no-margin">No reports found.</h1>
+        <p class="text-sm font-regular ion-no-margin">Try adjusting the date filters.</p>
+      </section>
+    }
   </main>
 </section>

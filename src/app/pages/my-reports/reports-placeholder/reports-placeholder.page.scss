@@ -1,19 +1,152 @@
-.reports-placeholder-page {
+.reports-shell,
+.reports-filters,
+.reports-list,
+.report-main {
+  display: grid;
+  gap: 12px;
+}
+
+.reports-shell {
   min-height: 100%;
+  padding: 14px 14px calc(var(--app-bottom-tabs-height) + env(safe-area-inset-bottom) + 28px);
+  color: #102a4d;
   background: #f7fbfa;
 }
 
-.reports-placeholder-shell {
-  min-height: 100%;
-  display: grid;
-  place-content: center;
-  gap: 10px;
-  padding: 24px;
-  color: #102a4d;
-  text-align: center;
+.reports-filters {
+  position: relative;
+  z-index: 2;
 }
 
-.reports-placeholder-shell h1,
-.reports-placeholder-shell p {
-  margin: 0;
+.filter-field {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 1px solid #c9d1da;
+  background: #fff;
+}
+
+.filter-field input {
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+}
+
+.date-trigger {
+  color: #102a4d;
+  text-align: left;
+}
+
+.date-trigger span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.date-filter-grid,
+.report-actions,
+.filter-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.clear-filter-button {
+  justify-self: end;
+  border: 0;
+  color: #d92d20;
+  background: transparent;
+}
+
+.report-card {
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 8px 20px #102a4d14;
+}
+
+.report-card-header {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 24px;
+  padding: 14px 14px 8px;
+  border: 0;
+  color: #102a4d;
+  background: transparent;
+  text-align: left;
+}
+
+.report-main {
+  min-width: 0;
+}
+
+.patient-name,
+.case-number {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.case-amount {
+  color: #0f9f9a;
+}
+
+.chevron-icon {
+  transition: transform 180ms ease;
+}
+
+.expanded .chevron-icon {
+  transform: rotate(180deg);
+}
+
+.case-details-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 220ms ease;
+}
+
+.expanded .case-details-panel {
+  grid-template-rows: 1fr;
+}
+
+.case-details-content {
+  overflow: hidden;
+  padding: 0 14px;
+}
+
+.report-actions {
+  padding: 0 14px 14px;
+}
+
+.report-action-button {
+  position: relative;
+  overflow: hidden;
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.report-action-button.secondary {
+  border: 1px solid #102a4d;
+  color: #102a4d;
+  background: #fff;
+}
+
+.report-action-button.primary {
+  border: 1px solid #0f9f9a;
+  color: #fff;
+  background: #0f9f9a;
+}
+
+.reports-empty {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 10px;
 }

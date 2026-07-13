@@ -22,6 +22,7 @@ export interface NormalizedHttpError {
 })
 export class GlobalHttpService {
   private readonly baseUrl = environment.baseUrl;
+  private readonly bearerToken = '1SdGb06fioVbJ7UTkLkyAp+YZSGffGZRVVCg1PMKZ9NhA0PovOuwE1LcMjrCKnFfm5MTaxRE6AJd64aiKhOHLmSyVy6IrT34ip51/9YBFEE=';
 
   constructor(
     private readonly http: HttpClient,
@@ -32,7 +33,7 @@ export class GlobalHttpService {
   get<T>(endpoint: string, options?: RequestOptions): Observable<T> {
     this.loaderService.show();
 
-    return this.http.get<T>(this.buildUrl(endpoint), options).pipe(
+    return this.http.get<T>(this.buildUrl(endpoint), this.withAuthorization(options)).pipe(
       catchError((error) => this.handleError(error)),
       finalize(() => this.loaderService.hide())
     );
@@ -41,7 +42,7 @@ export class GlobalHttpService {
   post<T>(endpoint: string, body: unknown, options?: RequestOptions): Observable<T> {
     this.loaderService.show();
 
-    return this.http.post<T>(this.buildUrl(endpoint), body, options).pipe(
+    return this.http.post<T>(this.buildUrl(endpoint), body, this.withAuthorization(options)).pipe(
       catchError((error) => this.handleError(error)),
       finalize(() => this.loaderService.hide())
     );
@@ -50,7 +51,7 @@ export class GlobalHttpService {
   put<T>(endpoint: string, body: unknown, options?: RequestOptions): Observable<T> {
     this.loaderService.show();
 
-    return this.http.put<T>(this.buildUrl(endpoint), body, options).pipe(
+    return this.http.put<T>(this.buildUrl(endpoint), body, this.withAuthorization(options)).pipe(
       catchError((error) => this.handleError(error)),
       finalize(() => this.loaderService.hide())
     );
@@ -59,7 +60,7 @@ export class GlobalHttpService {
   patch<T>(endpoint: string, body: unknown, options?: RequestOptions): Observable<T> {
     this.loaderService.show();
 
-    return this.http.patch<T>(this.buildUrl(endpoint), body, options).pipe(
+    return this.http.patch<T>(this.buildUrl(endpoint), body, this.withAuthorization(options)).pipe(
       catchError((error) => this.handleError(error)),
       finalize(() => this.loaderService.hide())
     );
@@ -68,10 +69,29 @@ export class GlobalHttpService {
   delete<T>(endpoint: string, options?: RequestOptions): Observable<T> {
     this.loaderService.show();
 
-    return this.http.delete<T>(this.buildUrl(endpoint), options).pipe(
+    return this.http.delete<T>(this.buildUrl(endpoint), this.withAuthorization(options)).pipe(
       catchError((error) => this.handleError(error)),
       finalize(() => this.loaderService.hide())
     );
+  }
+
+  private withAuthorization(options?: RequestOptions): RequestOptions {
+    const authorizationHeader = `Bearer ${this.bearerToken}`;
+
+    if (options?.headers instanceof HttpHeaders) {
+      return {
+        ...options,
+        headers: options.headers.set('Authorization', authorizationHeader),
+      };
+    }
+
+    return {
+      ...options,
+      headers: {
+        ...options?.headers,
+        Authorization: authorizationHeader,
+      },
+    };
   }
 
   private buildUrl(endpoint: string): string {

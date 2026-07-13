@@ -105,3 +105,33 @@ h6 {
 .font-bold {
   font-weight: var(--font-weight-bold);
 }
+
+.date-picker-panel {
+  position: absolute;
+  inset-inline: 0;
+  top: 112px;
+  z-index: 10;
+  display: grid;
+  border: 1px solid #c9d1da;
+  background: #fff;
+  box-shadow: 0 12px 28px #102a4d1f;
+}
+
+.date-picker-panel ion-datetime {
+  width: 100%;
+  max-width: none;
+  color: #102a4d;
+  --background: #fff;
+  --background-rgb: 255, 255, 255;
+}
+
+.case-details-content ul {
+  margin: 8px 0 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.case-details-content li {
+  display: flex;
+  gap: 6px;
+}
