@@ -1,4 +1,48 @@
-<section class="app-layout">
+<ion-menu class="app-menu" menuId="main-menu" contentId="app-layout-content" type="overlay">
+  <ion-content>
+    <aside class="app-menu-panel" aria-label="Main menu">
+      <header class="app-menu-header">
+        <button class="app-menu-back" type="button" aria-label="Close menu" (click)="closeMenu()">
+          <ion-icon name="arrow-back-outline" aria-hidden="true"></ion-icon>
+        </button>
+        <h1 class="text-lg font-bold">Profile</h1>
+      </header>
+
+      <main class="app-menu-body">
+        @for (section of menuSections; track section.title) {
+          <section class="app-menu-section">
+            <h2 class="text-sm font-medium">{{ section.title }}</h2>
+
+            <div class="app-menu-group">
+              @for (item of section.items; track item.route) {
+                <button
+                  class="app-menu-item ion-activatable"
+                  type="button"
+                  (click)="navigateFromMenu(item.route)"
+                >
+                  <ion-icon class="app-menu-item-icon" [name]="item.icon" aria-hidden="true"></ion-icon>
+                  <span class="text-sm font-medium">{{ item.label }}</span>
+                  <ion-icon class="app-menu-chevron" name="chevron-forward-outline" aria-hidden="true"></ion-icon>
+                  <ion-ripple-effect></ion-ripple-effect>
+                </button>
+              }
+            </div>
+          </section>
+        }
+      </main>
+
+      <footer class="app-menu-footer">
+        <button class="app-menu-item app-menu-logout ion-activatable" type="button" (click)="logout()">
+          <ion-icon class="app-menu-item-icon" name="log-out-outline" aria-hidden="true"></ion-icon>
+          <span class="text-sm font-medium">Logout</span>
+          <ion-ripple-effect></ion-ripple-effect>
+        </button>
+      </footer>
+    </aside>
+  </ion-content>
+</ion-menu>
+
+<section id="app-layout-content" class="app-layout">
   <app-layout-header
     [title]="pageTitle"
     [action]="headerAction"

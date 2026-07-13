@@ -1,9 +1,38 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Data, NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import {
+  IonContent,
+  IonIcon,
+  IonMenu,
+  IonRippleEffect,
+  MenuController,
+} from '@ionic/angular/standalone';
+import { addIcons } from 'ionicons';
+import {
+  arrowBackOutline,
+  chatboxEllipsesOutline,
+  chevronForwardOutline,
+  documentTextOutline,
+  idCardOutline,
+  locationOutline,
+  logOutOutline,
+} from 'ionicons/icons';
 import { filter, Subscription } from 'rxjs';
 
+import { LoginService } from '../../pages/login/login.service';
 import { AppHeaderComponent, HeaderAction } from './components/app-header/app-header.component';
 import { BottomTabItem, BottomTabsComponent } from './components/bottom-tabs/bottom-tabs.component';
+
+interface AppMenuItem {
+  label: string;
+  icon: string;
+  route: string;
+}
+
+interface AppMenuSection {
+  title: string;
+  items: AppMenuItem[];
+}
 
 @Component({
   selector: 'app-layout',
@@ -13,10 +42,16 @@ import { BottomTabItem, BottomTabsComponent } from './components/bottom-tabs/bot
   imports: [
     AppHeaderComponent,
     BottomTabsComponent,
+    IonContent,
+    IonIcon,
+    IonMenu,
+    IonRippleEffect,
     RouterOutlet,
   ],
 })
 export class AppLayoutComponent implements OnInit, OnDestroy {
+  private readonly menuId = 'main-menu';
+
   readonly tabs: BottomTabItem[] = [
     {
       label: 'Home',
@@ -30,6 +65,39 @@ export class AppLayoutComponent implements OnInit, OnDestroy {
     },
   ];
 
+  readonly menuSections: AppMenuSection[] = [
+    {
+      title: 'Account Settings',
+      items: [
+        {
+          label: 'Patients Profile',
+          icon: 'id-card-outline',
+          route: '/patient-profiles',
+        },
+        {
+          label: 'Addresses',
+          icon: 'location-outline',
+          route: '/addresses',
+        },
+      ],
+    },
+    {
+      title: 'Help Centre',
+      items: [
+        {
+          label: 'Customer Support',
+          icon: 'chatbox-ellipses-outline',
+          route: '/customer-support',
+        },
+        {
+          label: 'Terms & Services',
+          icon: 'document-text-outline',
+          route: '/terms-services',
+        },
+      ],
+    },
+  ];
+
   pageTitle = '';
   headerAction: HeaderAction = 'menu';
 
@@ -38,9 +106,21 @@ export class AppLayoutComponent implements OnInit, OnDestroy {
   private routerSubscription?: Subscription;
 
   constructor(
+    private readonly loginService: LoginService,
+    private readonly menuController: MenuController,
     private readonly router: Router,
     private readonly route: ActivatedRoute
-  ) {}
+  ) {
+    addIcons({
+      arrowBackOutline,
+      chatboxEllipsesOutline,
+      chevronForwardOutline,
+      documentTextOutline,
+      idCardOutline,
+      locationOutline,
+      logOutOutline,
+    });
+  }
 
   ngOnInit(): void {
     this.currentAuthenticatedUrl = this.getAuthenticatedUrl(this.router.url);
@@ -61,11 +141,29 @@ export class AppLayoutComponent implements OnInit, OnDestroy {
   onHeaderAction(action: HeaderAction): void {
     if (action === 'back') {
       this.navigateBack();
+      return;
     }
+
+    void this.openMenu();
   }
 
   onChildRouteActivated(): void {
     this.updateHeaderState();
+  }
+
+  async closeMenu(): Promise<void> {
+    await this.menuController.close(this.menuId);
+  }
+
+  async navigateFromMenu(route: string): Promise<void> {
+    await this.closeMenu();
+    await this.router.navigateByUrl(route);
+  }
+
+  async logout(): Promise<void> {
+    this.loginService.clearSelectedProfile();
+    await this.closeMenu();
+    await this.router.navigateByUrl('/login');
   }
 
   private updateHeaderState(): void {
@@ -110,6 +208,10 @@ export class AppLayoutComponent implements OnInit, OnDestroy {
     }
 
     void this.router.navigateByUrl('/home');
+  }
+
+  private async openMenu(): Promise<void> {
+    await this.menuController.open(this.menuId);
   }
 
   private shouldReturnHome(currentPath: string): boolean {

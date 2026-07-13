@@ -4,6 +4,110 @@
   --app-bottom-tabs-height: 58px;
 }
 
+.app-menu {
+  --width: min(86vw, 360px);
+  --background: #f7fbfa;
+}
+
+.app-menu ion-content {
+  --background: #f7fbfa;
+}
+
+.app-menu-panel {
+  min-height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  color: #102a4d;
+}
+
+.app-menu-header {
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: calc(env(safe-area-inset-top) + 4px) 16px 4px;
+  border-bottom: 1px solid #d5e4e1;
+  background: #fff;
+}
+
+.app-menu-header h1,
+.app-menu-section h2 {
+  margin: 0;
+}
+
+.app-menu-back,
+.app-menu-item {
+  border: 0;
+  color: #102a4d;
+  background: transparent;
+}
+
+.app-menu-back {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font-size: 24px;
+}
+
+.app-menu-body {
+  padding: 18px 12px;
+}
+
+.app-menu-section + .app-menu-section {
+  margin-top: 18px;
+}
+
+.app-menu-section h2 {
+  margin-bottom: 12px;
+  color: #172a33;
+}
+
+.app-menu-group {
+  overflow: hidden;
+  border: 1px solid #d5e4e1;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.app-menu-item {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-height: 48px;
+  display: grid;
+  grid-template-columns: 24px 1fr 20px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  text-align: left;
+}
+
+.app-menu-item + .app-menu-item {
+  border-top: 1px solid #eef3f2;
+}
+
+.app-menu-item-icon {
+  color: #008c83;
+  font-size: 20px;
+}
+
+.app-menu-chevron {
+  color: #102a4d;
+}
+
+.app-menu-footer {
+  padding: 18px 12px calc(env(safe-area-inset-bottom) + 18px);
+}
+
+.app-menu-logout {
+  grid-template-columns: 24px 1fr;
+  border: 1px solid #d5e4e1;
+  border-radius: 8px;
+  background: #fff;
+}
+
 .app-layout {
   min-height: 100dvh;
   background: #f7fbfa;

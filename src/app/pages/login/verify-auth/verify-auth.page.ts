@@ -46,7 +46,7 @@ export class VerifyAuthPage {
   }
 
   get isCodeComplete(): boolean {
-    // return this.code.every((digit) => /^\d$/.test(digit));
+    return this.code.every((digit) => /^\d$/.test(digit));
     return true;
   }
 
@@ -63,24 +63,24 @@ export class VerifyAuthPage {
   }
 
   async continueLogin(): Promise<void> {
-    // this.errorMessage = '';
+    this.errorMessage = '';
 
-    // if (!this.isCodeComplete) {
-    //   this.errorMessage = 'Enter the 6-digit verification code.';
-    //   return;
-    // }
+    if (!this.isCodeComplete) {
+      this.errorMessage = 'Enter the 6-digit verification code.';
+      return;
+    }
 
-    // this.isSubmitting = true;
+    this.isSubmitting = true;
 
-    // try {
-    //   await this.loginService.verifyAuthCode(this.code.join(''));
-    //   await this.router.navigateByUrl('/home');
-    // } catch {
-    //   this.errorMessage = 'Unable to verify code. Please try again.';
-    // } finally {
-    //   this.isSubmitting = false;
-    // }
+    try {
+      await this.loginService.verifyAuthCode(this.code.join(''));
+      await this.router.navigateByUrl('/home');
+    } catch {
+      this.errorMessage = 'Unable to verify code. Please try again.';
+    } finally {
+      this.isSubmitting = false;
+    }
 
-    await this.router.navigateByUrl('/home');
+    // await this.router.navigateByUrl('/home');
   }
 }

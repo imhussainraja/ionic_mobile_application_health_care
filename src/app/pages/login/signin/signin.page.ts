@@ -55,27 +55,25 @@ export class SigninPage {
   }
 
   async login(): Promise<void> {
-    // this.errorMessage = '';
-    // this.loginResponse = undefined;
+    this.errorMessage = '';
+    this.loginResponse = undefined;
 
-    // if (!this.isFormValid()) {
-    //   this.errorMessage = 'Enter a valid mobile number.';
-    //   return;
-    // }
+    if (!this.isFormValid()) {
+      this.errorMessage = 'Enter a valid mobile number.';
+      return;
+    }
 
-    // this.isSubmitting = true;
+    this.isSubmitting = true;
 
-    // try {
-    //   this.loginResponse = await this.loginService.login(this.credentials);
-    //   await this.router.navigateByUrl('/login/verify-auth');
-    // } catch {
-    //   this.errorMessage = 'Unable to sign in. Please try again.';
-    // } finally {
-    //   this.isSubmitting = false;
-    // }
+    try {
+      this.loginResponse = await this.loginService.login(this.credentials);
+      await this.router.navigateByUrl('/login/verify-auth');
+    } catch {
+      this.errorMessage = 'Unable to sign in. Please try again.';
+    } finally {
+      this.isSubmitting = false;
+    }
 
-
-    await this.router.navigateByUrl('/login/verify-auth');
   }
 
   private isFormValid(): boolean {

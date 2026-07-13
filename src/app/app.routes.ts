@@ -79,6 +79,33 @@ export const appRoutes: Routes = [
           description: 'Manage patient account details.',
         },
       },
+      {
+        path: 'addresses',
+        loadComponent: () => import('./pages/placeholder/placeholder.page').then((m) => m.PlaceholderPage),
+        data: {
+          title: 'Addresses',
+          headerAction: 'back',
+          description: 'Manage saved patient addresses.',
+        },
+      },
+      {
+        path: 'customer-support',
+        loadComponent: () => import('./pages/placeholder/placeholder.page').then((m) => m.PlaceholderPage),
+        data: {
+          title: 'Customer Support',
+          headerAction: 'back',
+          description: 'Support options will be added in the next workflow.',
+        },
+      },
+      {
+        path: 'terms-services',
+        loadComponent: () => import('./pages/placeholder/placeholder.page').then((m) => m.PlaceholderPage),
+        data: {
+          title: 'Terms & Services',
+          headerAction: 'back',
+          description: 'Terms and service details will be added in the next workflow.',
+        },
+      },
     ],
   },
   {
