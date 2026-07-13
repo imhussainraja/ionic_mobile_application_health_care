@@ -1,5 +1,4 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { Location } from '@angular/common';
 import { ActivatedRoute, Data, NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, Subscription } from 'rxjs';
 
@@ -39,7 +38,6 @@ export class AppLayoutComponent implements OnInit, OnDestroy {
   private routerSubscription?: Subscription;
 
   constructor(
-    private readonly location: Location,
     private readonly router: Router,
     private readonly route: ActivatedRoute
   ) {}
@@ -99,12 +97,30 @@ export class AppLayoutComponent implements OnInit, OnDestroy {
   }
 
   private navigateBack(): void {
-    if (this.previousAuthenticatedUrl) {
-      this.location.back();
+    const currentPath = this.getPathFromUrl(this.router.url);
+
+    if (this.shouldReturnHome(currentPath)) {
+      void this.router.navigateByUrl('/home');
+      return;
+    }
+
+    if (this.isSafePreviousAuthenticatedUrl(currentPath)) {
+      void this.router.navigateByUrl(this.previousAuthenticatedUrl);
       return;
     }
 
     void this.router.navigateByUrl('/home');
+  }
+
+  private shouldReturnHome(currentPath: string): boolean {
+    return currentPath === '/my-reports' || currentPath === '/my-reports/details';
+  }
+
+  private isSafePreviousAuthenticatedUrl(currentPath: string): boolean {
+    return Boolean(
+      this.previousAuthenticatedUrl &&
+      this.getPathFromUrl(this.previousAuthenticatedUrl) !== currentPath
+    );
   }
 
   private resolveHeaderAction(action: unknown): HeaderAction {

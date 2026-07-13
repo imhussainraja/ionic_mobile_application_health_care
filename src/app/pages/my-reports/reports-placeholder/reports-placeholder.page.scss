@@ -24,8 +24,9 @@
   align-items: center;
   gap: 8px;
   padding: 0 12px;
-  border: 1px solid #c9d1da;
-  background: #fff;
+  border: 1px solid #d5e4e1;
+  border-radius: 8px;
+  background: #f7fbfa;
 }
 
 .filter-field input {
@@ -130,6 +131,7 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
+  border-radius: 8px;
 }
 
 .report-action-button.secondary {
