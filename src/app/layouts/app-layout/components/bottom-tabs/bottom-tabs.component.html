@@ -1,0 +1,14 @@
+<nav class="bottom-tabs" aria-label="Primary navigation">
+  @for (tab of tabs; track tab.route) {
+    <a
+      class="bottom-tab ion-activatable"
+      [routerLink]="tab.route"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      <ion-icon [name]="tab.icon" aria-hidden="true"></ion-icon>
+      <span>{{ tab.label }}</span>
+      <ion-ripple-effect></ion-ripple-effect>
+    </a>
+  }
+</nav>

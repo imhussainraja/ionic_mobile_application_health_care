@@ -11,7 +11,7 @@ import { addIcons } from 'ionicons';
 import { menuOutline } from 'ionicons/icons';
 
 @Component({
-  selector: 'app-header',
+  selector: 'app-layout-header',
   templateUrl: './app-header.component.html',
   styleUrls: ['./app-header.component.scss'],
   standalone: true,

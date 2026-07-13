@@ -1,6 +1,4 @@
-<app-header title="NEXUSPRO"></app-header>
-
-<ion-content [fullscreen]="true" class="home-page">
+<section class="home-page">
   <main class="home-shell">
     <section class="carousel" aria-label="Dashboard highlights">
       @for (slide of slides; track slide.title; let index = $index) {
@@ -31,11 +29,11 @@
               <strong class="text-sm font-bold">{{ feature.title }}</strong>
               <span class="text-xs font-regular">{{ feature.description }}</span>
             </span>
-            <span class="feature-arrow" aria-hidden="true">›</span>
+            <span class="feature-arrow" aria-hidden="true">&rsaquo;</span>
             <ion-ripple-effect></ion-ripple-effect>
           </a>
         }
       </div>
     </section>
   </main>
-</ion-content>
+</section>

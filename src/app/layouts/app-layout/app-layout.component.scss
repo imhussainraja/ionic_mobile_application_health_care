@@ -1,0 +1,17 @@
+:host {
+  display: block;
+  --app-header-height: 56px;
+  --app-bottom-tabs-height: 58px;
+}
+
+.app-layout {
+  min-height: 100dvh;
+  background: #f7fbfa;
+}
+
+.app-layout-content {
+  min-height: 100dvh;
+  padding-top: calc(var(--app-header-height) + env(safe-area-inset-top));
+  padding-bottom: calc(var(--app-bottom-tabs-height) + env(safe-area-inset-bottom) + 28px);
+  overflow-y: auto;
+}

@@ -1,7 +1,6 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
-  IonContent,
   IonIcon,
   IonRippleEffect,
 } from '@ionic/angular/standalone';
@@ -12,8 +11,6 @@ import {
   documentTextOutline,
   peopleCircleOutline,
 } from 'ionicons/icons';
-
-import { AppHeaderComponent } from '../../shared/components/app-header/app-header.component';
 
 interface HomeSlide {
   eyebrow: string;
@@ -34,8 +31,6 @@ interface HomeFeature {
   styleUrls: ['./home.page.scss'],
   standalone: true,
   imports: [
-    AppHeaderComponent,
-    IonContent,
     IonIcon,
     IonRippleEffect,
     RouterLink,
