@@ -1,0 +1,19 @@
+.reports-placeholder-page {
+  min-height: 100%;
+  background: #f7fbfa;
+}
+
+.reports-placeholder-shell {
+  min-height: 100%;
+  display: grid;
+  place-content: center;
+  gap: 10px;
+  padding: 24px;
+  color: #102a4d;
+  text-align: center;
+}
+
+.reports-placeholder-shell h1,
+.reports-placeholder-shell p {
+  margin: 0;
+}

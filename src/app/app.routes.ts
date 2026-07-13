@@ -54,8 +54,16 @@ export const appRoutes: Routes = [
         },
       },
       {
+        path: 'my-reports/details',
+        loadComponent: () => import('./pages/my-reports/reports-placeholder/reports-placeholder.page').then((m) => m.ReportsPlaceholderPage),
+        data: {
+          title: 'My Reports',
+          headerAction: 'back',
+        },
+      },
+      {
         path: 'my-reports',
-        loadComponent: () => import('./pages/placeholder/placeholder.page').then((m) => m.PlaceholderPage),
+        loadComponent: () => import('./pages/profile/profile.page').then((m) => m.ProfilePage),
         data: {
           title: 'My Reports',
           headerAction: 'back',

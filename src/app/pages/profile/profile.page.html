@@ -1,8 +1,12 @@
-<section class="profile-page">
+<section class="profile-page" [class.has-actions]="showCreateButton">
   <main class="profile-shell">
     <section class="profile-list" aria-label="Patient profiles">
       @for (profile of profiles; track profile.id) {
-        <article class="profile-card ion-activatable">
+        <article
+          class="profile-card ion-activatable"
+          [class.selectable]="isReportsMode"
+          (click)="selectProfile(profile.profile)"
+        >
           <span class="profile-avatar" aria-hidden="true">
             <ion-icon name="person"></ion-icon>
           </span>
@@ -16,7 +20,9 @@
             </span>
           </span>
 
-          <ion-ripple-effect></ion-ripple-effect>
+          @if (isReportsMode) {
+            <ion-ripple-effect></ion-ripple-effect>
+          }
         </article>
       } @empty {
         <article class="empty-profile-card">
@@ -26,12 +32,14 @@
       }
     </section>
 
-    <div class="profile-actions">
-      <button class="create-profile-button ion-activatable" type="button">
-        <ion-icon name="add-outline" aria-hidden="true"></ion-icon>
-        <span class="text-sm font-bold">Create Profile</span>
-        <ion-ripple-effect></ion-ripple-effect>
-      </button>
-    </div>
+    @if (showCreateButton) {
+      <div class="profile-actions">
+        <button class="create-profile-button ion-activatable" type="button">
+          <ion-icon name="add-outline" aria-hidden="true"></ion-icon>
+          <span class="text-sm font-bold">Create Profile</span>
+          <ion-ripple-effect></ion-ripple-effect>
+        </button>
+      </div>
+    }
   </main>
 </section>

@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import {
   IonIcon,
   IonRippleEffect,
@@ -17,6 +18,7 @@ interface PatientProfileCard {
   name: string;
   gender: string;
   ageLabel: string;
+  profile: PatientProfile;
 }
 
 @Component({
@@ -31,14 +33,33 @@ interface PatientProfileCard {
 })
 export class ProfilePage {
   readonly profiles: PatientProfileCard[];
+  readonly isReportsMode: boolean;
 
-  constructor(private readonly loginService: LoginService) {
+  constructor(
+    private readonly loginService: LoginService,
+    private readonly route: ActivatedRoute,
+    private readonly router: Router
+  ) {
     addIcons({
       addOutline,
       person,
     });
 
+    this.isReportsMode = this.route.snapshot.routeConfig?.path === 'my-reports';
     this.profiles = this.loginService.patientProfiles.map((profile) => this.createProfileCard(profile));
+  }
+
+  get showCreateButton(): boolean {
+    return !this.isReportsMode;
+  }
+
+  async selectProfile(profile: PatientProfile): Promise<void> {
+    if (!this.isReportsMode) {
+      return;
+    }
+
+    this.loginService.setSelectedProfile(profile);
+    await this.router.navigateByUrl('/my-reports/details');
   }
 
   private createProfileCard(profile: PatientProfile): PatientProfileCard {
@@ -49,6 +70,7 @@ export class ProfilePage {
       name: this.formatName(profile),
       gender,
       ageLabel,
+      profile,
     };
   }
 

@@ -1,3 +1,7 @@
+:host {
+  display: block;
+}
+
 .profile-page {
   --profile-action-height: 48px;
   --profile-action-clearance: 18px;
@@ -17,6 +21,10 @@
 .profile-list {
   display: grid;
   gap: 10px;
+  padding-bottom: 8px;
+}
+
+.profile-page.has-actions .profile-list {
   padding-bottom: calc(var(--profile-action-height) + var(--profile-action-clearance));
 }
 
@@ -37,6 +45,10 @@
   gap: 12px;
   min-height: 74px;
   padding: 14px;
+}
+
+.profile-card.selectable {
+  cursor: pointer;
 }
 
 .profile-avatar {

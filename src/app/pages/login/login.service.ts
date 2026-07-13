@@ -20,6 +20,7 @@ export class LoginService {
   private readonly verifyAuthCodeEndpoint = '/auth/verifyAuthCode';
   private patientLoginResponse?: PatientLoginResponse;
   private verifyAuthCodeResponse?: VerifyAuthCodeResponse = this.createMockVerifyAuthCodeResponse();
+  private selectedProfile: PatientProfile | null = null;
 
   constructor(private readonly httpService: GlobalHttpService) {}
 
@@ -33,6 +34,18 @@ export class LoginService {
 
   get patientProfiles(): PatientProfile[] {
     return this.verifyAuthCodeResponse?.data ?? [];
+  }
+
+  setSelectedProfile(profile: PatientProfile): void {
+    this.selectedProfile = profile;
+  }
+
+  getSelectedProfile(): PatientProfile | null {
+    return this.selectedProfile;
+  }
+
+  clearSelectedProfile(): void {
+    this.selectedProfile = null;
   }
 
   async login(credentials: LoginCredentials): Promise<PatientLoginResponse> {
