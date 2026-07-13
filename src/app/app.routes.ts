@@ -22,14 +22,16 @@ export const appRoutes: Routes = [
         path: 'home',
         loadComponent: () => import('./pages/home/home.page').then((m) => m.HomePage),
         data: {
-          title: 'NEXUSPRO Dashboard',
+          title: 'NEXUSPRO',
+          headerAction: 'menu',
         },
       },
       {
-        path: 'profile',
-        loadComponent: () => import('./pages/placeholder/placeholder.page').then((m) => m.PlaceholderPage),
+        path: 'patient-profiles',
+        loadComponent: () => import('./pages/profile/profile.page').then((m) => m.ProfilePage),
         data: {
-          title: 'Profile',
+          title: 'Patient Profiles',
+          headerAction: 'back',
           description: 'Manage your account settings.',
         },
       },
@@ -38,6 +40,7 @@ export const appRoutes: Routes = [
         loadComponent: () => import('./pages/placeholder/placeholder.page').then((m) => m.PlaceholderPage),
         data: {
           title: 'Test Rate Calculator',
+          headerAction: 'back',
           description: 'Estimate costs and fees.',
         },
       },
@@ -46,6 +49,7 @@ export const appRoutes: Routes = [
         loadComponent: () => import('./pages/placeholder/placeholder.page').then((m) => m.PlaceholderPage),
         data: {
           title: 'Test Menu',
+          headerAction: 'back',
           description: 'Browse available health tests.',
         },
       },
@@ -54,14 +58,16 @@ export const appRoutes: Routes = [
         loadComponent: () => import('./pages/placeholder/placeholder.page').then((m) => m.PlaceholderPage),
         data: {
           title: 'My Reports',
+          headerAction: 'back',
           description: 'Access your test results.',
         },
       },
       {
         path: 'patient-profiles',
-        loadComponent: () => import('./pages/placeholder/placeholder.page').then((m) => m.PlaceholderPage),
+        loadComponent: () => import('./pages/profile/profile.page').then((m) => m.ProfilePage),
         data: {
           title: 'Patient Profiles',
+          headerAction: 'back',
           description: 'Manage patient account details.',
         },
       },

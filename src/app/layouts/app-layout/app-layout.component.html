@@ -1,8 +1,12 @@
 <section class="app-layout">
-  <app-layout-header [title]="pageTitle"></app-layout-header>
+  <app-layout-header
+    [title]="pageTitle"
+    [action]="headerAction"
+    (actionClick)="onHeaderAction($event)"
+  ></app-layout-header>
 
   <main class="app-layout-content">
-    <router-outlet></router-outlet>
+    <router-outlet (activate)="onChildRouteActivated()"></router-outlet>
   </main>
 
   <app-bottom-tabs [tabs]="tabs"></app-bottom-tabs>

@@ -1,0 +1,37 @@
+<section class="profile-page">
+  <main class="profile-shell">
+    <section class="profile-list" aria-label="Patient profiles">
+      @for (profile of profiles; track profile.id) {
+        <article class="profile-card ion-activatable">
+          <span class="profile-avatar" aria-hidden="true">
+            <ion-icon name="person"></ion-icon>
+          </span>
+
+          <span class="profile-copy">
+            <strong class="text-sm font-bold">{{ profile.name }}</strong>
+            <span class="profile-meta text-xs font-regular">
+              <span>{{ profile.gender }}</span>
+              <span aria-hidden="true">&bull;</span>
+              <span>{{ profile.ageLabel }}</span>
+            </span>
+          </span>
+
+          <ion-ripple-effect></ion-ripple-effect>
+        </article>
+      } @empty {
+        <article class="empty-profile-card">
+          <strong class="text-sm font-bold">No profiles found</strong>
+          <span class="text-xs font-regular">Create a patient profile to continue.</span>
+        </article>
+      }
+    </section>
+
+    <div class="profile-actions">
+      <button class="create-profile-button ion-activatable" type="button">
+        <ion-icon name="add-outline" aria-hidden="true"></ion-icon>
+        <span class="text-sm font-bold">Create Profile</span>
+        <ion-ripple-effect></ion-ripple-effect>
+      </button>
+    </div>
+  </main>
+</section>

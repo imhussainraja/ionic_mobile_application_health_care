@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import {
   IonButton,
   IonButtons,
@@ -8,7 +8,9 @@ import {
   IonToolbar,
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
-import { menuOutline } from 'ionicons/icons';
+import { arrowBackOutline, menuOutline } from 'ionicons/icons';
+
+export type HeaderAction = 'menu' | 'back';
 
 @Component({
   selector: 'app-layout-header',
@@ -26,8 +28,19 @@ import { menuOutline } from 'ionicons/icons';
 })
 export class AppHeaderComponent {
   @Input() title = '';
+  @Input() action: HeaderAction = 'menu';
+
+  @Output() actionClick = new EventEmitter<HeaderAction>();
 
   constructor() {
-    addIcons({ menuOutline });
+    addIcons({ arrowBackOutline, menuOutline });
+  }
+
+  get actionAriaLabel(): string {
+    return this.action === 'back' ? 'Go back' : 'Open menu';
+  }
+
+  onActionClick(): void {
+    this.actionClick.emit(this.action);
   }
 }

@@ -1,8 +1,9 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { ActivatedRoute, NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { Location } from '@angular/common';
+import { ActivatedRoute, Data, NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, Subscription } from 'rxjs';
 
-import { AppHeaderComponent } from './components/app-header/app-header.component';
+import { AppHeaderComponent, HeaderAction } from './components/app-header/app-header.component';
 import { BottomTabItem, BottomTabsComponent } from './components/bottom-tabs/bottom-tabs.component';
 
 @Component({
@@ -31,32 +32,103 @@ export class AppLayoutComponent implements OnInit, OnDestroy {
   ];
 
   pageTitle = '';
+  headerAction: HeaderAction = 'menu';
 
+  private currentAuthenticatedUrl = '';
+  private previousAuthenticatedUrl = '';
   private routerSubscription?: Subscription;
 
   constructor(
+    private readonly location: Location,
     private readonly router: Router,
     private readonly route: ActivatedRoute
   ) {}
 
   ngOnInit(): void {
-    this.updatePageTitle();
+    this.currentAuthenticatedUrl = this.getAuthenticatedUrl(this.router.url);
+    this.updateHeaderState();
+
     this.routerSubscription = this.router.events
       .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
-      .subscribe(() => this.updatePageTitle());
+      .subscribe((event) => {
+        this.trackAuthenticatedNavigation(event.urlAfterRedirects);
+        this.updateHeaderState();
+      });
   }
 
   ngOnDestroy(): void {
     this.routerSubscription?.unsubscribe();
   }
 
-  private updatePageTitle(): void {
+  onHeaderAction(action: HeaderAction): void {
+    if (action === 'back') {
+      this.navigateBack();
+    }
+  }
+
+  onChildRouteActivated(): void {
+    this.updateHeaderState();
+  }
+
+  private updateHeaderState(): void {
     let activeRoute = this.route;
 
     while (activeRoute.firstChild) {
       activeRoute = activeRoute.firstChild;
     }
 
-    this.pageTitle = String(activeRoute.snapshot.data['title'] ?? 'NEXUSPRO');
+    const routeData = activeRoute.snapshot.data;
+    const fallbackRouteData = this.getRouteDataForUrl(this.router.url);
+
+    this.pageTitle = String(routeData['title'] ?? fallbackRouteData['title'] ?? 'NEXUSPRO');
+    this.headerAction = this.resolveHeaderAction(routeData['headerAction'] ?? fallbackRouteData['headerAction']);
+  }
+
+  private trackAuthenticatedNavigation(url: string): void {
+    const authenticatedUrl = this.getAuthenticatedUrl(url);
+
+    if (!authenticatedUrl || authenticatedUrl === this.currentAuthenticatedUrl) {
+      return;
+    }
+
+    if (this.currentAuthenticatedUrl) {
+      this.previousAuthenticatedUrl = this.currentAuthenticatedUrl;
+    }
+
+    this.currentAuthenticatedUrl = authenticatedUrl;
+  }
+
+  private navigateBack(): void {
+    if (this.previousAuthenticatedUrl) {
+      this.location.back();
+      return;
+    }
+
+    void this.router.navigateByUrl('/home');
+  }
+
+  private resolveHeaderAction(action: unknown): HeaderAction {
+    return action === 'back' ? 'back' : 'menu';
+  }
+
+  private getAuthenticatedUrl(url: string): string {
+    const path = this.getPathFromUrl(url);
+    const authenticatedRoutes = this.route.routeConfig?.children
+      ?.map((childRoute) => childRoute.path)
+      .filter((routePath): routePath is string => Boolean(routePath))
+      .map((routePath) => `/${routePath}`) ?? [];
+
+    return authenticatedRoutes.includes(path) ? url : '';
+  }
+
+  private getRouteDataForUrl(url: string): Data {
+    const path = this.getPathFromUrl(url);
+    const childRoute = this.route.routeConfig?.children?.find((routeConfig) => `/${routeConfig.path}` === path);
+
+    return childRoute?.data ?? {};
+  }
+
+  private getPathFromUrl(url: string): string {
+    return url.split('?')[0].split('#')[0];
   }
 }

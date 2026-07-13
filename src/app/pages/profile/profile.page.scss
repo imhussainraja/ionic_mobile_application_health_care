@@ -1,0 +1,111 @@
+.profile-page {
+  min-height: 100%;
+  background: #f7fbfa;
+}
+
+.profile-shell {
+  min-height: calc(100dvh - var(--app-header-height) - var(--app-bottom-tabs-height) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 18px 18px 0;
+  background: #f7fbfa;
+}
+
+.profile-list {
+  display: grid;
+  gap: 12px;
+}
+
+.profile-card,
+.empty-profile-card {
+  border: 1px solid rgba(16, 42, 77, 0.06);
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 8px 20px rgba(16, 42, 77, 0.08);
+}
+
+.profile-card {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 50px 1fr;
+  align-items: center;
+  gap: 12px;
+  min-height: 74px;
+  padding: 14px;
+}
+
+.profile-avatar {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #0f9f9a;
+  background: rgba(15, 159, 154, 0.14);
+}
+
+.profile-avatar ion-icon {
+  font-size: 25px;
+}
+
+.profile-copy {
+  min-width: 0;
+  display: grid;
+  gap: 7px;
+  color: #102a4d;
+}
+
+.profile-copy strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  color: rgba(16, 42, 77, 0.72);
+  line-height: 1.25;
+}
+
+.empty-profile-card {
+  display: grid;
+  gap: 6px;
+  padding: 18px;
+  color: #102a4d;
+}
+
+.empty-profile-card span {
+  color: rgba(16, 42, 77, 0.72);
+}
+
+.profile-actions {
+  position: sticky;
+  bottom: calc(env(safe-area-inset-bottom) + 12px);
+  margin-top: auto;
+  padding: 8px 0 14px;
+  background: linear-gradient(180deg, rgba(247, 251, 250, 0) 0%, #f7fbfa 32%);
+}
+
+.create-profile-button {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 6px;
+  color: #ffffff;
+  background: #0f9f9a;
+  box-shadow: 0 8px 16px rgba(15, 159, 154, 0.22);
+}
+
+.create-profile-button ion-icon {
+  font-size: 18px;
+}
