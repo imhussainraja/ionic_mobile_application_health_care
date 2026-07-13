@@ -1,4 +1,6 @@
 .profile-page {
+  --profile-action-height: 48px;
+  --profile-action-clearance: 18px;
   min-height: 100%;
   background: #f7fbfa;
 }
@@ -14,7 +16,8 @@
 
 .profile-list {
   display: grid;
-  gap: 12px;
+  gap: 10px;
+  padding-bottom: calc(var(--profile-action-height) + var(--profile-action-clearance));
 }
 
 .profile-card,
@@ -84,9 +87,9 @@
 
 .profile-actions {
   position: sticky;
-  bottom: calc(env(safe-area-inset-bottom) + 12px);
+  bottom: 12px;
   margin-top: auto;
-  padding: 8px 0 14px;
+  padding: 8px 0 12px;
   background: linear-gradient(180deg, rgba(247, 251, 250, 0) 0%, #f7fbfa 32%);
 }
 
@@ -94,7 +97,7 @@
   position: relative;
   overflow: hidden;
   width: 100%;
-  min-height: 48px;
+  min-height: var(--profile-action-height);
   display: inline-flex;
   align-items: center;
   justify-content: center;

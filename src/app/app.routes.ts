@@ -27,12 +27,12 @@ export const appRoutes: Routes = [
         },
       },
       {
-        path: 'patient-profiles',
+        path: 'profile',
         loadComponent: () => import('./pages/profile/profile.page').then((m) => m.ProfilePage),
         data: {
           title: 'Patient Profiles',
           headerAction: 'back',
-          description: 'Manage your account settings.',
+          description: 'Manage patient account details.',
         },
       },
       {
