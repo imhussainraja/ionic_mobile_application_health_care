@@ -18,12 +18,14 @@
       <div class="otp-grid" aria-label="Verification code">
         @for (digit of code; track $index) {
           <ion-input
+            #otpInput
             class="otp-input"
             type="tel"
             inputmode="numeric"
             maxlength="1"
             [ngModel]="digit"
             (ngModelChange)="updateDigit($index, $event)"
+            (keydown)="handleDigitKeydown($index, $event)"
             [attr.aria-label]="'Digit ' + ($index + 1)"
           ></ion-input>
         }

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, QueryList, ViewChildren } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import {
@@ -30,6 +30,8 @@ import { LoginService } from '../login.service';
   ],
 })
 export class VerifyAuthPage {
+  @ViewChildren('otpInput') private readonly otpInputs?: QueryList<IonInput>;
+
   readonly code = ['', '', '', '', '', ''];
   errorMessage = '';
   isSubmitting = false;
@@ -47,7 +49,6 @@ export class VerifyAuthPage {
 
   get isCodeComplete(): boolean {
     return this.code.every((digit) => /^\d$/.test(digit));
-    return true;
   }
 
   get maskedMobileNumber(): string {
@@ -55,7 +56,26 @@ export class VerifyAuthPage {
   }
 
   updateDigit(index: number, value: string | number | null | undefined): void {
-    this.code[index] = String(value ?? '').replace(/\D/g, '').slice(0, 1);
+    const digit = String(value ?? '').replace(/\D/g, '').slice(0, 1);
+    this.code[index] = digit;
+
+    if (digit) {
+      this.focusDigit(index + 1);
+    }
+  }
+
+  handleDigitKeydown(index: number, event: KeyboardEvent): void {
+    if (event.key !== 'Backspace') {
+      return;
+    }
+
+    if (this.code[index]) {
+      this.code[index] = '';
+      return;
+    }
+
+    event.preventDefault();
+    this.focusDigit(index - 1);
   }
 
   async editMobileNumber(): Promise<void> {
@@ -75,12 +95,23 @@ export class VerifyAuthPage {
     try {
       await this.loginService.verifyAuthCode(this.code.join(''));
       await this.router.navigateByUrl('/home');
-    } catch {
+    } catch(error) {
+      console.error('Error verifying auth code:', error);
       this.errorMessage = 'Unable to verify code. Please try again.';
     } finally {
       this.isSubmitting = false;
     }
 
     // await this.router.navigateByUrl('/home');
+  }
+
+  private focusDigit(index: number): void {
+    const input = this.otpInputs?.get(index);
+
+    if (!input) {
+      return;
+    }
+
+    setTimeout(() => void input.setFocus());
   }
 }

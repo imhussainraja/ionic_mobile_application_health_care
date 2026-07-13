@@ -1,11 +1,11 @@
 .login-page {
-  --background: #fffdfa;
+  --background: linear-gradient(160deg, #102a4d 0%, #188c82 100%);
 }
 
 .login-shell {
   min-height: 100dvh;
   display: block;
-  background: #fffdfa;
+  background: linear-gradient(160deg, #102a4d 0%, #188c82 100%);
 }
 
 .login-card {
@@ -14,7 +14,9 @@
   display: grid;
   grid-template-rows: 1fr auto;
   padding: calc(env(safe-area-inset-top) + 24px) 18px calc(env(safe-area-inset-bottom) + 24px);
-  background: #fffdfa;
+  background:
+    linear-gradient(160deg, rgba(16, 42, 77, 0.28) 0%, rgba(24, 140, 130, 0.3) 45%, rgba(255, 253, 250, 0) 78%),
+    #fffdfa;
 }
 
 .login-content {
