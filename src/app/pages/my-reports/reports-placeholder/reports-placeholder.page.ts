@@ -209,14 +209,19 @@ export class ReportsPlaceholderPage implements OnInit, OnDestroy {
     return reportCase.caseDetails.find((detail) => detail.url?.trim())?.url?.trim() ?? '';
   }
 
-  viewReport(reportCase: PatientCase): void {
+  async viewReport(reportCase: PatientCase): Promise<void> {
     const reportUrl = this.getReportUrl(reportCase);
 
     if (!reportUrl) {
       return;
     }
 
-    window.open(reportUrl, '_blank', 'noopener,noreferrer');
+    await this.router.navigate(['/my-reports/report-viewer'], {
+      queryParams: {
+        caseNumber: reportCase.caseNumber,
+        url: reportUrl,
+      },
+    });
   }
 
   downloadReport(reportCase: PatientCase): void {

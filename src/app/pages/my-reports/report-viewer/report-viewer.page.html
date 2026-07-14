@@ -1,0 +1,76 @@
+<section class="report-viewer-page">
+  <header class="report-viewer-toolbar" aria-label="Report viewer status">
+    <span class="report-summary">
+      <ion-icon name="document-text-outline" aria-hidden="true"></ion-icon>
+      <span>
+        <strong class="text-sm font-bold">{{ caseNumber || 'Report' }}</strong>
+        <small class="text-xs font-medium">{{ progressLabel }}</small>
+      </span>
+    </span>
+
+    <button
+      class="toolbar-button ion-activatable"
+      type="button"
+      [disabled]="!hasReportUrl || viewerState === 'loading'"
+      (click)="downloadReport()"
+      aria-label="Download report"
+    >
+      <ion-icon name="download-outline" aria-hidden="true"></ion-icon>
+      <ion-ripple-effect></ion-ripple-effect>
+    </button>
+  </header>
+
+  @if (viewerState === 'loading') {
+    <section class="viewer-state" aria-live="polite">
+      <ion-spinner name="dots"></ion-spinner>
+      <p class="text-sm font-semibold ion-no-margin">{{ progressLabel }}</p>
+    </section>
+  }
+
+  @if (viewerState === 'error') {
+    <section class="viewer-state error-state" aria-live="assertive">
+      <span class="state-icon" aria-hidden="true">
+        <ion-icon name="alert-circle-outline"></ion-icon>
+      </span>
+      <h1 class="text-lg font-bold ion-no-margin">Unable to show report</h1>
+      <p class="text-sm font-regular ion-no-margin">{{ errorMessage }}</p>
+
+      <div class="viewer-actions">
+        <button class="viewer-action primary ion-activatable" type="button" (click)="retry()">
+          <ion-icon name="refresh-outline" aria-hidden="true"></ion-icon>
+          <span class="text-xs font-bold">Retry</span>
+          <ion-ripple-effect></ion-ripple-effect>
+        </button>
+
+        <button
+          class="viewer-action secondary ion-activatable"
+          type="button"
+          [disabled]="!hasReportUrl"
+          (click)="openReport()"
+        >
+          <ion-icon name="open-outline" aria-hidden="true"></ion-icon>
+          <span class="text-xs font-bold">Open</span>
+          <ion-ripple-effect></ion-ripple-effect>
+        </button>
+      </div>
+    </section>
+  }
+
+  @if (viewerState === 'ready') {
+    <section class="viewer-state ready-state" aria-live="polite">
+      <span class="state-icon" aria-hidden="true">
+        <ion-icon name="document-text-outline"></ion-icon>
+      </span>
+      <h1 class="text-lg font-bold ion-no-margin">Report opened</h1>
+      <p class="text-sm font-regular ion-no-margin">Use Open to view the saved report again.</p>
+
+      <div class="viewer-actions single-action">
+        <button class="viewer-action primary ion-activatable" type="button" (click)="openReport()">
+          <ion-icon name="open-outline" aria-hidden="true"></ion-icon>
+          <span class="text-xs font-bold">Open</span>
+          <ion-ripple-effect></ion-ripple-effect>
+        </button>
+      </div>
+    </section>
+  }
+</section>

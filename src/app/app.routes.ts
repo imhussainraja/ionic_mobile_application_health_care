@@ -62,6 +62,14 @@ export const appRoutes: Routes = [
         },
       },
       {
+        path: 'my-reports/report-viewer',
+        loadComponent: () => import('./pages/my-reports/report-viewer/report-viewer.page').then((m) => m.ReportViewerPage),
+        data: {
+          title: 'Report Viewer',
+          headerAction: 'back',
+        },
+      },
+      {
         path: 'my-reports',
         loadComponent: () => import('./pages/profile/profile.page').then((m) => m.ProfilePage),
         data: {
