@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Todo Mobile</string>
-    <string name="title_activity_main">Todo Mobile</string>
+    <string name="app_name">Nexuspro</string>
+    <string name="title_activity_main">Nexuspro</string>
     <string name="package_name">com.example.todomobile</string>
     <string name="custom_url_scheme">com.example.todomobile</string>
 </resources>

@@ -19,6 +19,11 @@ import {
 type ViewerState = 'loading' | 'ready' | 'error';
 type LoadingStep = 'download' | 'open';
 
+interface CachedReportFile {
+  nativePath: string;
+  relativePath: string;
+}
+
 interface NativePdfViewerPlugin {
   open(options: NativePdfViewerOpenOptions): Promise<void>;
 }
@@ -46,6 +51,7 @@ export class ReportViewerPage implements AfterViewInit, OnDestroy {
   private static readonly reportsDirectory = 'reports';
   private isDestroyed = false;
   private nativeReportPath = '';
+  private cachedReportRelativePath = '';
 
   reportUrl = '';
   caseNumber = '';
@@ -73,6 +79,7 @@ export class ReportViewerPage implements AfterViewInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.isDestroyed = true;
+    void this.deleteCachedReport();
   }
 
   get hasReportUrl(): boolean {
@@ -136,6 +143,7 @@ export class ReportViewerPage implements AfterViewInit, OnDestroy {
   }
 
   private async loadReport(): Promise<void> {
+    await this.deleteCachedReport();
     this.resetViewerState();
 
     if (!this.hasReportUrl) {
@@ -160,14 +168,16 @@ export class ReportViewerPage implements AfterViewInit, OnDestroy {
       }
 
       this.loadingStep = 'open';
-      const reportPath = await this.savePdfToCache(reportBase64);
+      const reportFile = await this.savePdfToCache(reportBase64);
 
       if (this.isDestroyed) {
+        await this.deleteCachedReport(reportFile.relativePath);
         return;
       }
 
-      this.nativeReportPath = reportPath;
-      await this.openNativeFile(reportPath);
+      this.nativeReportPath = reportFile.nativePath;
+      this.cachedReportRelativePath = reportFile.relativePath;
+      await this.openNativeFile(reportFile.nativePath);
 
       if (!this.isDestroyed) {
         this.viewerState = 'ready';
@@ -203,7 +213,7 @@ export class ReportViewerPage implements AfterViewInit, OnDestroy {
     return reportBase64;
   }
 
-  private async savePdfToCache(reportBase64: string): Promise<string> {
+  private async savePdfToCache(reportBase64: string): Promise<CachedReportFile> {
     const fileName = `${this.getSafeFileName(this.caseNumber || 'report')}.pdf`;
     const relativePath = `${ReportViewerPage.reportsDirectory}/${fileName}`;
     const writeResult = await Filesystem.writeFile({
@@ -217,7 +227,10 @@ export class ReportViewerPage implements AfterViewInit, OnDestroy {
       path: relativePath,
     })).uri;
 
-    return this.toNativeFilePath(fileUri);
+    return {
+      nativePath: this.toNativeFilePath(fileUri),
+      relativePath,
+    };
   }
 
   private async openNativeFile(path: string): Promise<void> {
@@ -232,6 +245,7 @@ export class ReportViewerPage implements AfterViewInit, OnDestroy {
     this.loadingStep = 'download';
     this.viewerState = 'loading';
     this.nativeReportPath = '';
+    this.cachedReportRelativePath = '';
   }
 
   private showError(message: string): void {
@@ -277,6 +291,26 @@ export class ReportViewerPage implements AfterViewInit, OnDestroy {
       return decodeURI(new URL(uri).pathname);
     } catch {
       return uri.replace(/^file:\/\//, '');
+    }
+  }
+
+  private async deleteCachedReport(path = this.cachedReportRelativePath): Promise<void> {
+    if (!path || !this.isNativePlatform) {
+      return;
+    }
+
+    try {
+      await Filesystem.deleteFile({
+        directory: Directory.Cache,
+        path,
+      });
+    } catch {
+      // Cache cleanup should not block navigation if the OS already removed the file.
+    } finally {
+      if (path === this.cachedReportRelativePath) {
+        this.cachedReportRelativePath = '';
+        this.nativeReportPath = '';
+      }
     }
   }
 }
