@@ -125,6 +125,16 @@ h6 {
   --background-rgb: 255, 255, 255;
 }
 
+ion-loading.app-loader {
+  // --background: #ffffff;
+  --backdrop-opacity: 0.18;
+  --spinner-color: #188c82;
+  --height: 80px;
+  --width: 80px;
+  --min-height: 80px;
+  --min-width: 80px;
+}
+
 .case-details-content ul {
   margin: 8px 0 10px;
   padding: 0;

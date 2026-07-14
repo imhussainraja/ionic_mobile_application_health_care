@@ -116,7 +116,7 @@
 .app-layout-content {
   height: 100dvh;
   padding-top: calc(var(--app-header-height) + env(safe-area-inset-top));
-  padding-bottom: calc(var(--app-bottom-tabs-height) + env(safe-area-inset-bottom) + 28px);
+  padding-bottom: calc(var(--app-bottom-tabs-height) + env(safe-area-inset-bottom) + 16px);
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
 }

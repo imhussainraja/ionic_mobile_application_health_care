@@ -25,6 +25,10 @@ export interface BottomTabItem {
 export class BottomTabsComponent {
   @Input({ required: true }) tabs: BottomTabItem[] = [];
 
+  get tabCount(): number {
+    return Math.max(this.tabs.length, 1);
+  }
+
   constructor() {
     addIcons({
       homeOutline,

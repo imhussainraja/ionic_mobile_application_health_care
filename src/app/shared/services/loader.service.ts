@@ -5,6 +5,8 @@ import { LoadingController } from '@ionic/angular/standalone';
   providedIn: 'root',
 })
 export class LoaderService {
+  private readonly loaderCssClass = 'app-loader';
+  private readonly spinnerName = 'dots' as const;
   private activeRequests = 0;
   private activeLoader?: HTMLIonLoadingElement;
 
@@ -18,7 +20,11 @@ export class LoaderService {
     }
 
     this.activeLoader = await this.loadingController.create({
-      spinner: 'crescent',
+      cssClass: this.loaderCssClass,
+      htmlAttributes: {
+        'aria-label': 'Loading',
+      },
+      spinner: this.spinnerName,
       translucent: true,
     });
 

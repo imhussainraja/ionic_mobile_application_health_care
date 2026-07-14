@@ -1,4 +1,8 @@
-<nav class="bottom-tabs" aria-label="Primary navigation">
+<nav
+  class="bottom-tabs"
+  aria-label="Primary navigation"
+  [style.--bottom-tabs-count]="tabCount"
+>
   @for (tab of tabs; track tab.route) {
     <a
       class="bottom-tab ion-activatable"
