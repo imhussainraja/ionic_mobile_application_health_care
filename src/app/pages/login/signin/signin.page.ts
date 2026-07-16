@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import {
@@ -37,7 +37,7 @@ import { LoginCredentials, PatientLoginResponse } from '../models/login-credenti
     IonText,
   ],
 })
-export class SigninPage {
+export class SigninPage implements OnInit {
   readonly credentials = new LoginCredentials();
 
   errorMessage = '';
@@ -54,6 +54,12 @@ export class SigninPage {
     });
   }
 
+  async ngOnInit(): Promise<void> {
+    if (this.loginService.isAuthenticated) {
+      await this.router.navigateByUrl('/home', { replaceUrl: true });
+    }
+  }
+
   async login(): Promise<void> {
     this.errorMessage = '';
     this.loginResponse = undefined;
@@ -67,7 +73,7 @@ export class SigninPage {
 
     try {
       this.loginResponse = await this.loginService.login(this.credentials);
-      await this.router.navigateByUrl('/login/verify-auth');
+      await this.router.navigateByUrl('/login/verify-auth', { replaceUrl: true });
     } catch {
       this.errorMessage = 'Unable to sign in. Please try again.';
     } finally {

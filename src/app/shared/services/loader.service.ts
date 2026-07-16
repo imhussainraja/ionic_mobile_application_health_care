@@ -6,7 +6,7 @@ import { LoadingController } from '@ionic/angular/standalone';
 })
 export class LoaderService {
   private readonly loaderCssClass = 'app-loader';
-  private readonly spinnerName = 'dots' as const;
+  private readonly spinnerName = 'bubbles' as const;
   private activeRequests = 0;
   private activeLoader?: HTMLIonLoadingElement;
 
@@ -24,6 +24,7 @@ export class LoaderService {
       htmlAttributes: {
         'aria-label': 'Loading',
       },
+      message: 'Please wait..',
       spinner: this.spinnerName,
       translucent: true,
     });

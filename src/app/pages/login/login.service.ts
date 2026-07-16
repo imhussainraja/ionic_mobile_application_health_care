@@ -33,7 +33,13 @@ export class LoginService {
   }
 
   get patientProfiles(): PatientProfile[] {
-    return this.verifyAuthCodeResponse?.data ?? [];
+    const data = this.verifyAuthCodeResponse?.data;
+
+    return Array.isArray(data) ? data : [];
+  }
+
+  get isAuthenticated(): boolean {
+    return this.patientProfiles.length > 0;
   }
 
   setSelectedProfile(profile: PatientProfile): void {
@@ -48,7 +54,16 @@ export class LoginService {
     this.selectedProfile = null;
   }
 
+  clearAuthState(): void {
+    this.patientLoginResponse = undefined;
+    this.verifyAuthCodeResponse = undefined;
+    this.selectedProfile = null;
+  }
+
   async login(credentials: LoginCredentials): Promise<PatientLoginResponse> {
+    this.verifyAuthCodeResponse = undefined;
+    this.selectedProfile = null;
+
     const response = await firstValueFrom(
       this.httpService.post<PatientLoginResponse>(this.patientLoginEndpoint, this.createLoginRequest(credentials))
     );
@@ -62,6 +77,10 @@ export class LoginService {
     const response = await firstValueFrom(
       this.httpService.post<VerifyAuthCodeResponse>(this.verifyAuthCodeEndpoint, this.createVerifyAuthCodeRequest(code))
     );
+
+    if (!this.hasVerifiedPatientProfiles(response)) {
+      throw new Error('Invalid OTP. Please enter the correct code.');
+    }
 
     this.verifyAuthCodeResponse = response;
 
@@ -88,5 +107,9 @@ export class LoginService {
       Code: code,
       SessionID: loginData.sessionID,
     };
+  }
+
+  private hasVerifiedPatientProfiles(response: VerifyAuthCodeResponse): boolean {
+    return Array.isArray(response.data) && response.data.length > 0;
   }
 }

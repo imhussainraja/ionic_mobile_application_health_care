@@ -1,6 +1,6 @@
-import { HttpClient, HttpErrorResponse, HttpHeaders, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpHeaders, HttpParams, HttpResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable, catchError, finalize, throwError } from 'rxjs';
+import { Observable, catchError, finalize, map, tap, throwError } from 'rxjs';
 
 import { environment } from '../../../environments/environment';
 import { LoaderService } from './loader.service';
@@ -17,12 +17,17 @@ export interface NormalizedHttpError {
   url: string;
 }
 
+type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+
 @Injectable({
   providedIn: 'root',
 })
 export class GlobalHttpService {
   private readonly baseUrl = environment.baseUrl;
-  private readonly bearerToken = '1SdGb06fioVbJ7UTkLkyAp+YZSGffGZRVVCg1PMKZ9NhA0PovOuwE1LcMjrCKnFfm5MTaxRE6AJd64aiKhOHLmSyVy6IrT34ip51/9YBFEE=';
+  private readonly dataKeyHeaderName = 'X-Data-Key';
+  private readonly verifyAuthCodeEndpoint = '/auth/verifyAuthCode';
+  private readonly defaultBearerToken = '1SdGb06fioVbJ7UTkLkyAp+YZSGffGZRVVCg1PMKZ9NhA0PovOuwE1LcMjrCKnFfm5MTaxRE6AJd64aiKhOHLmSyVy6IrT34ip51/9YBFEE=';
+  private bearerToken = this.defaultBearerToken;
 
   constructor(
     private readonly http: HttpClient,
@@ -31,52 +36,47 @@ export class GlobalHttpService {
   ) {}
 
   get<T>(endpoint: string, options?: RequestOptions): Observable<T> {
-    this.loaderService.show();
-
-    return this.http.get<T>(this.buildUrl(endpoint), this.withAuthorization(options)).pipe(
-      catchError((error) => this.handleError(error)),
-      finalize(() => this.loaderService.hide())
-    );
+    return this.request<T>('GET', endpoint, undefined, options);
   }
 
   post<T>(endpoint: string, body: unknown, options?: RequestOptions): Observable<T> {
-    this.loaderService.show();
-
-    return this.http.post<T>(this.buildUrl(endpoint), body, this.withAuthorization(options)).pipe(
-      catchError((error) => this.handleError(error)),
-      finalize(() => this.loaderService.hide())
-    );
+    return this.request<T>('POST', endpoint, body, options);
   }
 
   put<T>(endpoint: string, body: unknown, options?: RequestOptions): Observable<T> {
-    this.loaderService.show();
-
-    return this.http.put<T>(this.buildUrl(endpoint), body, this.withAuthorization(options)).pipe(
-      catchError((error) => this.handleError(error)),
-      finalize(() => this.loaderService.hide())
-    );
+    return this.request<T>('PUT', endpoint, body, options);
   }
 
   patch<T>(endpoint: string, body: unknown, options?: RequestOptions): Observable<T> {
-    this.loaderService.show();
-
-    return this.http.patch<T>(this.buildUrl(endpoint), body, this.withAuthorization(options)).pipe(
-      catchError((error) => this.handleError(error)),
-      finalize(() => this.loaderService.hide())
-    );
+    return this.request<T>('PATCH', endpoint, body, options);
   }
 
   delete<T>(endpoint: string, options?: RequestOptions): Observable<T> {
+    return this.request<T>('DELETE', endpoint, undefined, options);
+  }
+
+  private request<T>(method: HttpMethod, endpoint: string, body?: unknown, options?: RequestOptions): Observable<T> {
     this.loaderService.show();
 
-    return this.http.delete<T>(this.buildUrl(endpoint), this.withAuthorization(options)).pipe(
+    return this.http.request<T>(method, this.buildUrl(endpoint), this.createRequestOptions(options, body)).pipe(
+      tap((response) => this.captureVerifyAuthToken(endpoint, response)),
+      map((response) => response.body as T),
       catchError((error) => this.handleError(error)),
       finalize(() => this.loaderService.hide())
     );
   }
 
+  private createRequestOptions(options?: RequestOptions, body?: unknown) {
+    const requestOptions = {
+      ...this.withAuthorization(options),
+      observe: 'response' as const,
+    };
+
+    return body === undefined ? requestOptions : { ...requestOptions, body };
+  }
+
   private withAuthorization(options?: RequestOptions): RequestOptions {
-    const authorizationHeader = `Bearer ${this.bearerToken}`;
+    const authorizationHeader = this.createAuthorizationHeader();
 
     if (options?.headers instanceof HttpHeaders) {
       return {
@@ -92,6 +92,38 @@ export class GlobalHttpService {
         Authorization: authorizationHeader,
       },
     };
+  }
+
+  private createAuthorizationHeader(): string {
+    return `Bearer ${this.bearerToken}`;
+  }
+
+  private captureVerifyAuthToken(endpoint: string, response: HttpResponse<unknown>): void {
+    if (!this.isVerifyAuthEndpoint(endpoint)) {
+      return;
+    }
+
+    const token = this.normalizeBearerToken(response.headers.get(this.dataKeyHeaderName));
+
+    if (!token) {
+      return;
+    }
+
+    this.bearerToken = token;
+  }
+
+  private isVerifyAuthEndpoint(endpoint: string): boolean {
+    return this.normalizeEndpoint(endpoint) === this.normalizeEndpoint(this.verifyAuthCodeEndpoint);
+  }
+
+  private normalizeBearerToken(token: string | null): string | null {
+    const normalizedToken = token?.trim().replace(/^Bearer\s+/i, '') ?? '';
+
+    return normalizedToken || null;
+  }
+
+  private normalizeEndpoint(endpoint: string): string {
+    return endpoint.replace(/^https?:\/\/[^/]+/i, '').replace(/^\/+/, '').toLowerCase();
   }
 
   private buildUrl(endpoint: string): string {

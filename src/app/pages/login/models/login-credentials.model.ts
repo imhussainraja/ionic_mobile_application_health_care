@@ -73,5 +73,5 @@ export interface PatientProfile {
 export interface VerifyAuthCodeResponse {
   status: number;
   message: string;
-  data: PatientProfile[];
+  data: PatientProfile[] | string | null;
 }

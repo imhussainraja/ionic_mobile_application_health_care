@@ -1,4 +1,4 @@
-import { Component, QueryList, ViewChildren } from '@angular/core';
+import { Component, OnInit, QueryList, ViewChildren } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import {
@@ -29,7 +29,7 @@ import { LoginService } from '../login.service';
     IonText,
   ],
 })
-export class VerifyAuthPage {
+export class VerifyAuthPage implements OnInit {
   @ViewChildren('otpInput') private readonly otpInputs?: QueryList<IonInput>;
 
   readonly code = ['', '', '', '', '', ''];
@@ -41,6 +41,12 @@ export class VerifyAuthPage {
     private readonly router: Router
   ) {
     addIcons({ arrowBackOutline });
+  }
+
+  async ngOnInit(): Promise<void> {
+    if (this.loginService.isAuthenticated) {
+      await this.router.navigateByUrl('/home', { replaceUrl: true });
+    }
   }
 
   get mobileNumber(): string {
@@ -94,10 +100,10 @@ export class VerifyAuthPage {
 
     try {
       await this.loginService.verifyAuthCode(this.code.join(''));
-      await this.router.navigateByUrl('/home');
+      await this.router.navigateByUrl('/home', { replaceUrl: true });
     } catch(error) {
       console.error('Error verifying auth code:', error);
-      this.errorMessage = 'Unable to verify code. Please try again.';
+      this.errorMessage = error instanceof Error ? error.message : 'Unable to verify code. Please try again.';
     } finally {
       this.isSubmitting = false;
     }
