@@ -197,6 +197,11 @@ export class AppLayoutComponent implements OnInit, OnDestroy {
   private navigateBack(): void {
     const currentPath = this.getPathFromUrl(this.router.url);
 
+    if (currentPath === '/my-reports/details') {
+      void this.router.navigateByUrl('/my-reports');
+      return;
+    }
+
     if (this.shouldReturnHome(currentPath)) {
       void this.router.navigateByUrl('/home');
       return;
@@ -215,7 +220,7 @@ export class AppLayoutComponent implements OnInit, OnDestroy {
   }
 
   private shouldReturnHome(currentPath: string): boolean {
-    return currentPath === '/my-reports' || currentPath === '/my-reports/details';
+    return currentPath === '/my-reports';
   }
 
   private isSafePreviousAuthenticatedUrl(currentPath: string): boolean {
