@@ -1,5 +1,6 @@
 import { HttpClient, HttpErrorResponse, HttpHeaders, HttpParams, HttpResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { Preferences } from '@capacitor/preferences';
 import { Observable, catchError, finalize, map, tap, throwError } from 'rxjs';
 
 import { environment } from '../../../environments/environment';
@@ -25,6 +26,7 @@ type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 })
 export class GlobalHttpService {
   private readonly baseUrl = environment.baseUrl;
+  private readonly bearerTokenStorageKey = 'nexuspro.auth.bearerToken';
   private readonly dataKeyHeaderName = 'X-Data-Key';
   private readonly verifyAuthCodeEndpoint = '/auth/verifyAuthCode';
   private readonly defaultBearerToken = '1SdGb06fioVbJ7UTkLkyAp+YZSGffGZRVVCg1PMKZ9NhA0PovOuwE1LcMjrCKnFfm5MTaxRE6AJd64aiKhOHLmSyVy6IrT34ip51/9YBFEE=';
@@ -54,6 +56,18 @@ export class GlobalHttpService {
 
   delete<T>(endpoint: string, options?: RequestOptions): Observable<T> {
     return this.request<T>('DELETE', endpoint, undefined, options);
+  }
+
+  async restoreBearerToken(): Promise<void> {
+    const { value } = await Preferences.get({ key: this.bearerTokenStorageKey });
+    const token = this.normalizeBearerToken(value);
+
+    this.bearerToken = token ?? this.defaultBearerToken;
+  }
+
+  async clearBearerToken(): Promise<void> {
+    this.bearerToken = this.defaultBearerToken;
+    await Preferences.remove({ key: this.bearerTokenStorageKey });
   }
 
   private request<T>(method: HttpMethod, endpoint: string, body?: unknown, options?: RequestOptions): Observable<T> {
@@ -131,6 +145,14 @@ export class GlobalHttpService {
     }
 
     this.bearerToken = token;
+    void this.persistBearerToken(token);
+  }
+
+  private async persistBearerToken(token: string): Promise<void> {
+    await Preferences.set({
+      key: this.bearerTokenStorageKey,
+      value: token,
+    });
   }
 
   private isVerifyAuthEndpoint(endpoint: string): boolean {

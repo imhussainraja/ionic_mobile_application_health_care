@@ -84,7 +84,6 @@ export class ReportsPlaceholderPage implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.loginService.clearSelectedProfile();
     this.clearPageState();
   }
 

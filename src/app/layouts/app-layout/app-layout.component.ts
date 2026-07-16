@@ -161,7 +161,7 @@ export class AppLayoutComponent implements OnInit, OnDestroy {
   }
 
   async logout(): Promise<void> {
-    this.loginService.clearAuthState();
+    await this.loginService.clearAuthState();
     await this.closeMenu();
     await this.router.navigateByUrl('/login', { replaceUrl: true });
   }
