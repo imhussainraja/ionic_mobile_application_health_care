@@ -1,7 +1,7 @@
 .test-rate-shell {
   padding: 14px 14px calc(var(--app-bottom-tabs-height) + 220px);
   color: #102a4d;
-  background: #f7fbfa;
+  background: #ffffff;
 }
 
 .test-rate-filters,
@@ -15,18 +15,19 @@
 
 .test-rate-filters {
   padding-bottom: 4px;
-  background: #f7fbfa;
+  background: #ffffff;
 }
 
 .filter-field {
-  min-height: 44px;
+  min-height: 48px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   padding: 0 12px;
-  border: 1px solid #d5e4e1;
-  border-radius: 8px;
-  background: #fff;
+  border: 2px solid #deeae7;
+  border-radius: 4px;
+  background: #ffffff;
+  box-shadow: 0 8px 20px #102a4d0f;
 }
 
 .filter-field input {
@@ -35,7 +36,7 @@
   border: 0;
   outline: 0;
   color: #102a4d;
-  background: transparent;
+  background: #ffffff;
 }
 
 .filter-field input::placeholder {
@@ -88,7 +89,7 @@ button {
   border: 1px solid #e4eeec;
   border-radius: 8px;
   color: #102a4d;
-  background: #fff;
+  background: #ffffff;
   box-shadow: 0 8px 20px #102a4d0f;
 }
 
@@ -163,7 +164,7 @@ button {
   border: 1px solid #e4eeec;
   border-radius: 8px 8px 0 0;
   color: #102a4d;
-  background: #fff;
+  background: #ffffff;
   box-shadow: 0 -8px 24px #102a4d1a;
 }
 

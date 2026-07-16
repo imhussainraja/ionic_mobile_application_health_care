@@ -6,7 +6,7 @@
   --profile-action-height: 48px;
   --profile-action-clearance: 22px;
   min-height: 100%;
-  background: #f7fbfa;
+  background: #fff;
 }
 
 .profile-shell {
@@ -15,7 +15,7 @@
   flex-direction: column;
   gap: 20px;
   padding: 18px 18px 0;
-  background: #f7fbfa;
+  background: #fff;
 }
 
 .profile-list {
@@ -104,7 +104,7 @@
   bottom: calc(var(--app-bottom-tabs-height) + env(safe-area-inset-bottom) + 10px);
   z-index: 5;
   padding: 8px 0 10px;
-  background: linear-gradient(180deg, rgba(247, 251, 250, 0) 0%, #f7fbfa 32%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #fff 32%);
 }
 
 .create-profile-button {

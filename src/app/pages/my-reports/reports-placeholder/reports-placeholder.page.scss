@@ -10,7 +10,7 @@
   min-height: 100%;
   padding: 14px 14px calc(var(--app-bottom-tabs-height) + env(safe-area-inset-bottom) + 28px);
   color: #102a4d;
-  background: #f7fbfa;
+  background: #ffffff;
 }
 
 .reports-filters {
@@ -19,14 +19,15 @@
 }
 
 .filter-field {
-  min-height: 44px;
+  min-height: 48px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   padding: 0 12px;
-  border: 1px solid #d5e4e1;
-  border-radius: 8px;
-  background: #f7fbfa;
+  border: 2px solid #deeae7;
+  border-radius: 4px;
+  background: #ffffff;
+  box-shadow: 0 8px 20px #102a4d0f;
 }
 
 .filter-field input {
@@ -34,7 +35,7 @@
   width: 100%;
   border: 0;
   outline: 0;
-  background: transparent;
+  background: #ffffff;
 }
 
 .date-trigger {
@@ -61,12 +62,12 @@
   justify-self: end;
   border: 0;
   color: #d92d20;
-  background: transparent;
+  background: #ffffff;
 }
 
 .report-card {
   overflow: hidden;
-  background: #fff;
+  background: #ffffff;
   box-shadow: 0 8px 20px #102a4d14;
 }
 
@@ -77,7 +78,7 @@
   padding: 14px 14px 8px;
   border: 0;
   color: #102a4d;
-  background: transparent;
+  background: #ffffff;
   text-align: left;
 }
 
@@ -137,7 +138,7 @@
 .report-action-button.secondary {
   border: 1px solid #102a4d;
   color: #102a4d;
-  background: #fff;
+  background: #ffffff;
 }
 
 .report-action-button.primary {

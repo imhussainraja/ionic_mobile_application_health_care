@@ -1,15 +1,19 @@
 <ion-header class="app-header">
   <ion-toolbar>
-    <ion-buttons slot="start">
-      <ion-button type="button" fill="clear" [attr.aria-label]="actionAriaLabel" (click)="onActionClick()">
-        @if (action === 'back') {
-          <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
-        } @else {
-          <ion-icon slot="icon-only" name="menu-outline"></ion-icon>
-        }
-      </ion-button>
-    </ion-buttons>
+    <div class="header-grid">
+      <ion-buttons class="header-actions">
+        <ion-button type="button" fill="clear" [attr.aria-label]="actionAriaLabel" (click)="onActionClick()">
+          @if (action === 'back') {
+            <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+          } @else {
+            <ion-icon slot="icon-only" name="menu-outline"></ion-icon>
+          }
+        </ion-button>
+      </ion-buttons>
 
-    <ion-title>{{ title }}</ion-title>
+      <ion-title>{{ title }}</ion-title>
+
+      <span class="header-spacer" aria-hidden="true"></span>
+    </div>
   </ion-toolbar>
 </ion-header>

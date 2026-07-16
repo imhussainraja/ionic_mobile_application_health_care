@@ -17,7 +17,19 @@ ion-toolbar {
   border-bottom: 1px solid rgba(16, 42, 77, 0.08);
 }
 
+.header-grid {
+  min-height: var(--app-header-height, 56px);
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 56px;
+  align-items: center;
+}
+
+.header-actions {
+  justify-content: center;
+}
+
 ion-title {
+  padding: 0;
   color: #102a4d;
   font-size: var(--font-size-md);
   font-weight: var(--font-weight-semibold);
@@ -26,4 +38,6 @@ ion-title {
 
 ion-button {
   --color: #102a4d;
+  width: 44px;
+  height: 44px;
 }
