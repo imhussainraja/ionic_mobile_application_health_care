@@ -1,0 +1,65 @@
+<section class="test-menu-page">
+  <main class="test-menu-shell">
+    <section class="test-menu-filters" aria-label="Test menu filters">
+      <label class="filter-field">
+        <ion-icon name="search-outline" aria-hidden="true"></ion-icon>
+        <input
+          type="search"
+          inputmode="search"
+          placeholder="Write test name to search"
+          [ngModel]="searchQuery"
+          (ngModelChange)="updateSearchQuery($event)"
+        />
+
+        @if (searchQuery) {
+          <button class="clear-search-button" type="button" aria-label="Clear search" (click)="clearSearch()">
+            <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
+          </button>
+        }
+      </label>
+
+      <div class="filter-summary">
+        <strong class="text-sm font-bold">Total Tests: {{ filteredTests.length }}</strong>
+        <span class="text-xs font-medium">Showing {{ visibleTests.length }}</span>
+      </div>
+    </section>
+
+    @if (errorMessage) {
+      <p class="test-menu-error text-sm font-medium">{{ errorMessage }}</p>
+    }
+
+    @if (!isLoading && visibleTests.length > 0) {
+      <section class="test-list" aria-label="Available tests">
+        @for (test of visibleTests; track test.id) {
+          <article class="test-card">
+            <span class="test-icon" aria-hidden="true">
+              <ion-icon name="flask-outline"></ion-icon>
+            </span>
+
+            <span class="test-copy">
+              <strong class="test-name text-sm font-bold">{{ test.name }}</strong>
+              <span class="test-summary text-xs font-medium">{{ getTestSummary(test) }}</span>
+              <span class="test-time text-xs font-regular">{{ getTurnaroundTime(test) }}</span>
+            </span>
+
+            <strong class="test-rate text-sm font-bold">PKR {{ formatCurrency(test.rate) }}</strong>
+          </article>
+        }
+      </section>
+
+      @if (hasMoreTests) {
+        <div #loadMoreSentinel class="load-more-sentinel" aria-hidden="true"></div>
+      }
+    }
+
+    @if (!isLoading && visibleTests.length === 0) {
+      <section class="tests-empty" aria-live="polite">
+        <span class="empty-icon" aria-hidden="true">
+          <ion-icon name="flask-outline"></ion-icon>
+        </span>
+        <h1 class="text-lg font-bold ion-no-margin">No tests found.</h1>
+        <p class="text-sm font-regular ion-no-margin">Try searching with another test name or code.</p>
+      </section>
+    }
+  </main>
+</section>

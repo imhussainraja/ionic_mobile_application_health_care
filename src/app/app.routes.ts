@@ -37,20 +37,18 @@ export const appRoutes: Routes = [
       },
       {
         path: 'test-rate-calculator',
-        loadComponent: () => import('./pages/placeholder/placeholder.page').then((m) => m.PlaceholderPage),
+        loadComponent: () => import('./pages/test-rate-calculator/test-rate-calculator.page').then((m) => m.TestRateCalculatorPage),
         data: {
           title: 'Test Rate Calculator',
           headerAction: 'back',
-          description: 'Estimate costs and fees.',
         },
       },
       {
         path: 'test-menu',
-        loadComponent: () => import('./pages/placeholder/placeholder.page').then((m) => m.PlaceholderPage),
+        loadComponent: () => import('./pages/test-menu/test-menu.page').then((m) => m.TestMenuPage),
         data: {
           title: 'Test Menu',
           headerAction: 'back',
-          description: 'Browse available health tests.',
         },
       },
       {

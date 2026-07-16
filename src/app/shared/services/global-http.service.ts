@@ -9,6 +9,7 @@ import { ToastService, ToastType } from './toast.service';
 export interface RequestOptions {
   headers?: HttpHeaders | Record<string, string | string[]>;
   params?: HttpParams | Record<string, string | number | boolean | ReadonlyArray<string | number | boolean>>;
+  useDefaultBearer?: boolean;
 }
 
 export interface NormalizedHttpError {
@@ -68,14 +69,22 @@ export class GlobalHttpService {
 
   private createRequestOptions(options?: RequestOptions, body?: unknown) {
     const requestOptions = {
-      ...this.withAuthorization(options),
+      ...this.withDefaultBearerAuthorization(options),
       observe: 'response' as const,
     };
 
     return body === undefined ? requestOptions : { ...requestOptions, body };
   }
 
-  private withAuthorization(options?: RequestOptions): RequestOptions {
+  private withDefaultBearerAuthorization(options?: RequestOptions): RequestOptions {
+    if (options?.useDefaultBearer === false) {
+      return options;
+    }
+
+    if (this.hasAuthorizationHeader(options?.headers)) {
+      return options ?? {};
+    }
+
     const authorizationHeader = this.createAuthorizationHeader();
 
     if (options?.headers instanceof HttpHeaders) {
@@ -96,6 +105,18 @@ export class GlobalHttpService {
 
   private createAuthorizationHeader(): string {
     return `Bearer ${this.bearerToken}`;
+  }
+
+  private hasAuthorizationHeader(headers: RequestOptions['headers']): boolean {
+    if (!headers) {
+      return false;
+    }
+
+    if (headers instanceof HttpHeaders) {
+      return headers.has('Authorization');
+    }
+
+    return Object.keys(headers).some((headerName) => headerName.toLowerCase() === 'authorization');
   }
 
   private captureVerifyAuthToken(endpoint: string, response: HttpResponse<unknown>): void {
