@@ -129,10 +129,10 @@ export class ReportViewerPage implements AfterViewInit, OnDestroy {
       return;
     }
 
-    if (this.isNativePlatform) {
-      await this.openReport();
-      return;
-    }
+    // if (this.isNativePlatform) {
+    //   await this.openReport();
+    //   return;
+    // }
 
     const downloadLink = document.createElement('a');
     downloadLink.href = this.reportUrl;

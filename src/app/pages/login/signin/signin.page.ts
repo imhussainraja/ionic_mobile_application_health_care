@@ -13,8 +13,8 @@ import {
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import {
+  callOutline,
   logInOutline,
-  mailOutline,
 } from 'ionicons/icons';
 
 import { LoginService } from '../login.service';
@@ -49,8 +49,8 @@ export class SigninPage implements OnInit {
     private readonly router: Router
   ) {
     addIcons({
+      callOutline,
       logInOutline,
-      mailOutline,
     });
   }
 

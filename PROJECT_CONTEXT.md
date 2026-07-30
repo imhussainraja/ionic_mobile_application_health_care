@@ -241,3 +241,24 @@ Not used:
 - Keep header behavior route-data driven.
 - Avoid broad refactors unless needed.
 
+
+## COMMANDS for Project 
+
+npm run build                                               
+npx cap sync android
+
+ionic serve --host 127.0.0.1 --port 8100
+
+## Run in andriod folder to create APK
+$env:JAVA_HOME="C:\Program Files\Android\Android Studio\jbr"
+$env:Path="$env:JAVA_HOME\bin;$env:Path"
+.\gradlew.bat assembleDebug
+
+
+## launch emulator
+$env:JAVA_HOME="C:\Program Files\Android\Android Studio\jbr"    
+$env:ANDROID_HOME="$env:LOCALAPPDATA\Android\Sdk"
+$env:Path="$env:JAVA_HOME\bin;$env:ANDROID_HOME\platform-tools;$env:ANDROID_HOME\emulator;$env:Path"
+
+
+ionic capacitor run android -l --external
