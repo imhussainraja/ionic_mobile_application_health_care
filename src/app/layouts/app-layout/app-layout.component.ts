@@ -1,5 +1,8 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, NgZone, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Data, NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { Capacitor, PluginListenerHandle } from '@capacitor/core';
+import { Keyboard } from '@capacitor/keyboard';
+import { Platform } from '@ionic/angular';
 import {
   IonContent,
   IonIcon,
@@ -100,14 +103,20 @@ export class AppLayoutComponent implements OnInit, OnDestroy {
 
   pageTitle = '';
   headerAction: HeaderAction = 'menu';
+  isKeyboardVisible = false;
 
   private currentAuthenticatedUrl = '';
   private previousAuthenticatedUrl = '';
+  private hardwareBackButtonSubscription?: Subscription;
+  private isDestroyed = false;
+  private keyboardListenerHandles: PluginListenerHandle[] = [];
   private routerSubscription?: Subscription;
 
   constructor(
     private readonly loginService: LoginService,
     private readonly menuController: MenuController,
+    private readonly ngZone: NgZone,
+    private readonly platform: Platform,
     private readonly router: Router,
     private readonly route: ActivatedRoute
   ) {
@@ -125,6 +134,8 @@ export class AppLayoutComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.currentAuthenticatedUrl = this.getAuthenticatedUrl(this.router.url);
     this.updateHeaderState();
+    this.registerHardwareBackButton();
+    void this.registerKeyboardVisibilityListeners();
 
     this.routerSubscription = this.router.events
       .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
@@ -135,6 +146,11 @@ export class AppLayoutComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.isDestroyed = true;
+    this.hardwareBackButtonSubscription?.unsubscribe();
+    this.keyboardListenerHandles.forEach((listenerHandle) => {
+      void listenerHandle.remove();
+    });
     this.routerSubscription?.unsubscribe();
   }
 
@@ -213,6 +229,51 @@ export class AppLayoutComponent implements OnInit, OnDestroy {
     }
 
     void this.router.navigateByUrl('/home');
+  }
+
+  private registerHardwareBackButton(): void {
+    this.hardwareBackButtonSubscription = this.platform.backButton.subscribeWithPriority(
+      20,
+      async (processNextHandler) => {
+        if (await this.menuController.isOpen(this.menuId)) {
+          await this.closeMenu();
+          return;
+        }
+
+        if (this.headerAction === 'back') {
+          this.navigateBack();
+          return;
+        }
+
+        processNextHandler();
+      }
+    );
+  }
+
+  private async registerKeyboardVisibilityListeners(): Promise<void> {
+    if (!Capacitor.isPluginAvailable('Keyboard')) {
+      return;
+    }
+
+    const listenerHandles = await Promise.all([
+      Keyboard.addListener('keyboardWillShow', () => this.setKeyboardVisibility(true)),
+      Keyboard.addListener('keyboardWillHide', () => this.setKeyboardVisibility(false)),
+    ]);
+
+    if (this.isDestroyed) {
+      listenerHandles.forEach((listenerHandle) => {
+        void listenerHandle.remove();
+      });
+      return;
+    }
+
+    this.keyboardListenerHandles = listenerHandles;
+  }
+
+  private setKeyboardVisibility(isVisible: boolean): void {
+    this.ngZone.run(() => {
+      this.isKeyboardVisible = isVisible;
+    });
   }
 
   private async openMenu(): Promise<void> {

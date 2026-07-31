@@ -29,15 +29,33 @@
             </div>
           </section>
         }
+        
+          <section class="app-menu-section">
+            <h2 class="text-sm font-medium">Others</h2>
+
+            <div class="app-menu-group">
+                <button
+                  class="app-menu-item ion-activatable"
+                  type="button"
+                  (click)="logout()"
+                >
+                  <ion-icon class="app-menu-item-icon" name="log-out-outline" aria-hidden="true"></ion-icon>
+                  <span class="text-sm font-medium">Logout</span>
+                  <ion-icon class="app-menu-chevron" name="chevron-forward-outline" aria-hidden="true"></ion-icon>
+                  <ion-ripple-effect></ion-ripple-effect>
+                </button>
+            </div>
+          </section>
+
       </main>
 
-      <footer class="app-menu-footer">
+      <!-- <footer class="app-menu-footer">
         <button class="app-menu-item app-menu-logout ion-activatable" type="button" (click)="logout()">
           <ion-icon class="app-menu-item-icon" name="log-out-outline" aria-hidden="true"></ion-icon>
           <span class="text-sm font-medium">Logout</span>
           <ion-ripple-effect></ion-ripple-effect>
         </button>
-      </footer>
+      </footer> -->
     </aside>
   </ion-content>
 </ion-menu>
@@ -53,5 +71,7 @@
     <router-outlet (activate)="onChildRouteActivated()"></router-outlet>
   </main>
 
-  <app-bottom-tabs [tabs]="tabs"></app-bottom-tabs>
+  @if (!isKeyboardVisible) {
+    <app-bottom-tabs [tabs]="tabs"></app-bottom-tabs>
+  }
 </section>
